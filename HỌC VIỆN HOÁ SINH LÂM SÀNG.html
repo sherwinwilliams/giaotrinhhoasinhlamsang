@@ -1,0 +1,2965 @@
+HỌC VIỆN HOÁ SINH LÂM SÀNG
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hóa Sinh Lâm Sàng PNT — Học Viện Ghi Chú Nhật Bản</title>
+  <!-- Google Fonts hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Serif:ital,wght@0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#FAF7F2',
+            washiCard: '#FFFDF9',
+            washiBorder: '#E8DFD5',
+            sumi: '#2C2826',
+            sumiMuted: '#6B625B',
+            torii: '#C83E37',
+            toriiDark: '#A32D27',
+            sakura: '#E88D9F',
+            sakuraLight: '#FCEBEF',
+            matcha: '#5D7F5B',
+            matchaLight: '#EDF4EC',
+            indigoAi: '#3A5A78',
+            indigoLight: '#EDF3F8',
+            hlYellow: '#FEF3C7'
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            serif: ['"Noto Serif"', '"Playfair Display"', 'serif'],
+            display: ['"Playfair Display"', '"Noto Serif"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Nền giấy Washi Nhật Bản */
+    body {
+      background-color: #FAF7F2;
+      color: #2C2826;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-image: radial-gradient(#E8DFD5 0.6px, transparent 0.6px);
+      background-size: 24px 24px;
+      overflow-x: hidden;
+    }
+
+    /* Thanh cuộn tinh tế */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #FAF7F2; }
+    ::-webkit-scrollbar-thumb { background: #D9CEC2; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C83E37; }
+
+    /* Highlight bút nhớ kiểu Notion/Nhật Bản */
+    mark.hl-yellow { background-color: #FEF3C7; color: #2C2826; padding: 0.1em 0.3em; border-radius: 4px; font-weight: 500; }
+    mark.hl-pink { background-color: #FCEBEF; color: #9F1239; padding: 0.1em 0.3em; border-radius: 4px; font-weight: 600; }
+    mark.hl-green { background-color: #EDF4EC; color: #2F5233; padding: 0.1em 0.3em; border-radius: 4px; font-weight: 500; }
+    mark.hl-blue { background-color: #EDF3F8; color: #1E40AF; padding: 0.1em 0.3em; border-radius: 4px; font-weight: 500; }
+
+    /* Obsidian Callouts */
+    .callout {
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin: 1rem 0;
+      border-left-width: 4px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+    .callout-info { background-color: #EDF3F8; border-left-color: #3A5A78; }
+    .callout-tip { background-color: #EDF4EC; border-left-color: #5D7F5B; }
+    .callout-warning { background-color: #FEF3C7; border-left-color: #D97706; }
+    .callout-clinical { background-color: #FCEBEF; border-left-color: #C83E37; }
+    .callout-title {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.35rem;
+      font-size: 0.92rem;
+    }
+
+    /* Notion Toggle Blocks */
+    details.notion-toggle {
+      background: #FFFDF9;
+      border: 1px solid #E8DFD5;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      margin: 0.85rem 0;
+      transition: all 0.2s ease;
+    }
+    details.notion-toggle[open] {
+      box-shadow: 0 4px 14px rgba(44, 40, 38, 0.04);
+    }
+    details.notion-toggle summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #3A5A78;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      user-select: none;
+    }
+    details.notion-toggle summary::-webkit-details-marker { display: none; }
+    details.notion-toggle summary::before {
+      content: '▸';
+      display: inline-block;
+      transition: transform 0.2s ease;
+      color: #C83E37;
+      font-size: 1.05rem;
+    }
+    details.notion-toggle[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    /* Bảng biểu học thuật */
+    .study-table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border-radius: 10px;
+      border: 1px solid #E8DFD5;
+      background: #FFFDF9;
+    }
+    table.study-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    table.study-table th {
+      background-color: #F4EFE6;
+      color: #2C2826;
+      font-weight: 700;
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1.5px solid #E8DFD5;
+      white-space: nowrap;
+    }
+    table.study-table td {
+      padding: 0.6rem 0.85rem;
+      border-bottom: 1px solid #F0EAE1;
+      vertical-align: top;
+    }
+    table.study-table tr:last-child td { border-bottom: none; }
+    table.study-table tr:hover td { background-color: #FAF7F2; }
+
+    /* Con dấu đỏ Hanko Nhật Bản */
+    .hanko-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid #C83E37;
+      color: #C83E37;
+      border-radius: 50%;
+      font-family: 'Noto Serif', serif;
+      font-size: 11px;
+      font-weight: 700;
+      transform: rotate(-10deg);
+      background: rgba(200, 62, 55, 0.06);
+      flex-shrink: 0;
+    }
+
+    /* Hiệu ứng nút Torii */
+    .torii-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #C83E37 0%, #A92B24 100%);
+      border: 1.5px solid rgba(244, 211, 139, 0.72);
+      box-shadow: 0 10px 28px rgba(200, 62, 55, 0.30), inset 0 1px 0 rgba(255, 245, 225, 0.35);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+      will-change: transform, box-shadow;
+    }
+    .torii-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle 120px at var(--mx, 50%) var(--my, 50%), rgba(255, 236, 196, 0.48), rgba(242, 181, 196, 0.16) 45%, transparent 72%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .torii-btn::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: -65%;
+      width: 45%;
+      height: 140%;
+      background: linear-gradient(105deg, transparent 15%, rgba(255, 248, 230, 0.45) 50%, transparent 85%);
+      transform: skewX(-20deg);
+      transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .torii-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      border-color: rgba(255, 230, 168, 0.98);
+      box-shadow: 0 14px 36px rgba(200, 62, 55, 0.42), 0 0 24px rgba(242, 181, 196, 0.55);
+    }
+    .torii-btn:hover::before { opacity: 1; }
+    .torii-btn:hover::after { left: 125%; }
+    .torii-btn:active { transform: translateY(-1px) scale(0.99); }
+
+    /* Hiệu ứng cành hoa anh đào nở rộ đung đưa 60FPS */
+    @keyframes branchSway {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(1.8deg) translateY(3px); }
+    }
+    @keyframes blossomBreath {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.09); opacity: 1; }
+    }
+    @keyframes shimenawaSway {
+      0%, 100% { transform: rotate(-0.8deg); }
+      50% { transform: rotate(0.8deg); }
+    }
+    @keyframes cloudDrift {
+      0% { transform: translateX(-18px); }
+      50% { transform: translateX(18px); }
+      100% { transform: translateX(-18px); }
+    }
+    .sakura-branch-left {
+      transform-origin: top left;
+      animation: branchSway 6.5s ease-in-out infinite;
+      will-change: transform;
+    }
+    .sakura-branch-right {
+      transform-origin: top right;
+      animation: branchSway 7.2s ease-in-out infinite reverse;
+      will-change: transform;
+    }
+    .blossom-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blossomBreath 4.2s ease-in-out infinite;
+    }
+    .shimenawa-sway {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: shimenawaSway 4.8s ease-in-out infinite;
+    }
+    .cloud-drift { animation: cloudDrift 18s ease-in-out infinite; }
+
+    /* Hiệu ứng chuyển cảnh Welcome Screen & Bước thật sự vào cổng Torii 3D */
+    #welcome-screen {
+      background: linear-gradient(165deg, #FAF7F2 0%, #FDF0F3 48%, #F8E8DC 100%);
+      transition: opacity 0.65s ease;
+      will-change: opacity;
+    }
+    #torii-portal-group {
+      transform-origin: 50% 60%;
+      transition: transform 1.5s cubic-bezier(0.45, 0, 0.2, 1), opacity 1.15s ease 0.35s;
+      will-change: transform, opacity;
+    }
+    #torii-portal-group.portal-entering {
+      transform: scale(6.5) translateY(8%);
+      opacity: 0;
+    }
+    #welcome-ui-copy {
+      transition: opacity 0.45s ease, transform 0.55s ease;
+      will-change: opacity, transform;
+    }
+    #welcome-ui-copy.ui-fade-out {
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+      pointer-events: none;
+    }
+    #portal-bloom-flash {
+      background: radial-gradient(circle at center, rgba(255, 250, 242, 0.98) 0%, rgba(252, 235, 239, 0.92) 55%, rgba(250, 247, 242, 0.85) 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s ease;
+      will-change: opacity;
+    }
+    #portal-bloom-flash.active { opacity: 1; }
+    #welcome-screen.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Animation toast */
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .toast-enter { animation: slideInRight 0.35s ease forwards; }
+
+    /* Prose typography */
+    .chapter-body h2 {
+      font-family: 'Noto Serif', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #2C2826;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1.5px solid #E8DFD5;
+      scroll-margin-top: 84px;
+    }
+    .chapter-body h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #3A5A78;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .chapter-body p {
+      margin-bottom: 0.75rem;
+      line-height: 1.75;
+    }
+    .chapter-body ul, .chapter-body ol {
+      margin-left: 1.3rem;
+      margin-bottom: 0.85rem;
+      line-height: 1.72;
+    }
+    .chapter-body ul { list-style-type: disc; }
+    .chapter-body ol { list-style-type: decimal; }
+    .chapter-body li { margin-bottom: 0.35rem; }
+  </style>
+</head>
+<body class="antialiased selection:bg-sakuraLight selection:text-torii">
+
+  <!-- Canvas hiệu ứng hoa anh đào rơi nhẹ nhàng -->
+  <canvas id="sakura-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
+
+  <!-- Màn sương ánh nắng ban mai khi bước xuyên qua cổng Torii -->
+  <div id="portal-bloom-flash" class="fixed inset-0 z-[55]"></div>
+
+  <!-- Container thông báo Toast -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm pointer-events-none"></div>
+
+  <!-- ========================================================= -->
+  <!-- 1. TRANG MỞ ĐẦU (WELCOME SCREEN VỚI CỔNG TORII ĐỎ)        -->
+  <!-- ========================================================= -->
+  <div id="welcome-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 overflow-hidden">
+    <!-- Nền núi Phú Sĩ & mây Nhật Bản thanh thoát (SVG) -->
+    <svg class="absolute bottom-0 left-0 w-full h-72 md:h-96 opacity-50 pointer-events-none" viewBox="0 0 1440 400" preserveAspectRatio="none">
+      <!-- Mặt trời buổi sáng Kyoto -->
+      <circle cx="720" cy="145" r="105" fill="#FDE2E4" opacity="0.8"/>
+      <!-- Núi Phú Sĩ mờ xa -->
+      <path d="M 380 400 L 650 130 Q 720 115 790 130 L 1060 400 Z" fill="#D5DFE8"/>
+      <!-- Tuyết đỉnh Phú Sĩ -->
+      <path d="M 650 130 Q 720 115 790 130 L 825 168 L 775 155 L 745 178 L 720 158 L 690 176 L 662 156 L 615 168 Z" fill="#FFFFFF" opacity="0.92"/>
+      <!-- Đồi xa -->
+      <path d="M 0 400 Q 250 310 520 365 T 1050 350 T 1440 375 L 1440 400 Z" fill="#E8DFD5" opacity="0.65"/>
+      <!-- Mây Nhật Bản trôi chậm -->
+      <g class="cloud-drift">
+        <rect x="140" y="120" width="180" height="14" rx="7" fill="#FFFFFF" opacity="0.72"/>
+        <rect x="190" y="138" width="110" height="10" rx="5" fill="#FFFFFF" opacity="0.6"/>
+        <rect x="1080" y="95" width="210" height="14" rx="7" fill="#FFFFFF" opacity="0.72"/>
+        <rect x="1130" y="114" width="120" height="10" rx="5" fill="#FFFFFF" opacity="0.6"/>
+      </g>
+    </svg>
+
+    <!-- Cành hoa anh đào nở rộ 5 cánh góc trên trái -->
+    <svg class="sakura-branch-left absolute top-0 left-0 w-64 md:w-96 opacity-90 pointer-events-none" viewBox="0 0 340 240" fill="none">
+      <path d="M -12 18 Q 95 48 188 118 T 300 142" stroke="#6E5148" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M 82 56 Q 138 30 198 38" stroke="#6E5148" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M 162 102 Q 198 138 228 166" stroke="#6E5148" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- Bông hoa anh đào 5 cánh nở rộ -->
+      <g class="blossom-pulse" transform="translate(98, 52)">
+        <ellipse cx="0" cy="-10" rx="5.5" ry="9.5" fill="#FADCE3"/>
+        <ellipse cx="9.5" cy="-3" rx="5.5" ry="9.5" transform="rotate(72 9.5 -3)" fill="#F8C8D4"/>
+        <ellipse cx="6" cy="8.5" rx="5.5" ry="9.5" transform="rotate(144 6 8.5)" fill="#FADCE3"/>
+        <ellipse cx="-6" cy="8.5" rx="5.5" ry="9.5" transform="rotate(216 -6 8.5)" fill="#F8C8D4"/>
+        <ellipse cx="-9.5" cy="-3" rx="5.5" ry="9.5" transform="rotate(288 -9.5 -3)" fill="#FADCE3"/>
+        <circle cx="0" cy="0" r="3.5" fill="#E88D9F"/>
+      </g>
+      <g class="blossom-pulse" style="animation-delay:0.9s" transform="translate(178, 39) scale(0.9)">
+        <ellipse cx="0" cy="-10" rx="5.5" ry="9.5" fill="#F8C8D4"/>
+        <ellipse cx="9.5" cy="-3" rx="5.5" ry="9.5" transform="rotate(72 9.5 -3)" fill="#F2B5C4"/>
+        <ellipse cx="6" cy="8.5" rx="5.5" ry="9.5" transform="rotate(144 6 8.5)" fill="#FADCE3"/>
+        <ellipse cx="-6" cy="8.5" rx="5.5" ry="9.5" transform="rotate(216 -6 8.5)" fill="#F2B5C4"/>
+        <ellipse cx="-9.5" cy="-3" rx="5.5" ry="9.5" transform="rotate(288 -9.5 -3)" fill="#FADCE3"/>
+        <circle cx="0" cy="0" r="3.2" fill="#D96B84"/>
+      </g>
+      <g class="blossom-pulse" style="animation-delay:1.6s" transform="translate(198, 118) scale(1.12)">
+        <ellipse cx="0" cy="-10" rx="5.5" ry="9.5" fill="#FADCE3"/>
+        <ellipse cx="9.5" cy="-3" rx="5.5" ry="9.5" transform="rotate(72 9.5 -3)" fill="#F8C8D4"/>
+        <ellipse cx="6" cy="8.5" rx="5.5" ry="9.5" transform="rotate(144 6 8.5)" fill="#F2B5C4"/>
+        <ellipse cx="-6" cy="8.5" rx="5.5" ry="9.5" transform="rotate(216 -6 8.5)" fill="#FADCE3"/>
+        <ellipse cx="-9.5" cy="-3" rx="5.5" ry="9.5" transform="rotate(288 -9.5 -3)" fill="#F8C8D4"/>
+        <circle cx="0" cy="0" r="3.6" fill="#E88D9F"/>
+      </g>
+      <g class="blossom-pulse" style="animation-delay:2.2s" transform="translate(278, 138) scale(0.85)">
+        <ellipse cx="0" cy="-10" rx="5.5" ry="9.5" fill="#FADCE3"/>
+        <ellipse cx="9.5" cy="-3" rx="5.5" ry="9.5" transform="rotate(72 9.5 -3)" fill="#F8C8D4"/>
+        <ellipse cx="6" cy="8.5" rx="5.5" ry="9.5" transform="rotate(144 6 8.5)" fill="#FADCE3"/>
+        <ellipse cx="-6" cy="8.5" rx="5.5" ry="9.5" transform="rotate(216 -6 8.5)" fill="#F8C8D4"/>
+        <ellipse cx="-9.5" cy="-3" rx="5.5" ry="9.5" transform="rotate(288 -9.5 -3)" fill="#FADCE3"/>
+        <circle cx="0" cy="0" r="3.2" fill="#E88D9F"/>
+      </g>
+      <circle cx="136" cy="78" r="6" fill="#F2B5C4" opacity="0.85"/>
+      <circle cx="228" cy="164" r="7" fill="#FADCE3"/>
+    </svg>
+
+    <!-- Cành hoa anh đào nở rộ 5 cánh góc trên phải -->
+    <svg class="sakura-branch-right absolute top-0 right-0 w-60 md:w-88 opacity-85 pointer-events-none" viewBox="0 0 340 240" fill="none">
+      <g transform="translate(340,0) scale(-1,1)">
+        <path d="M -12 24 Q 88 60 175 108 T 275 124" stroke="#6E5148" stroke-width="5" stroke-linecap="round"/>
+        <path d="M 100 66 Q 150 42 205 50" stroke="#6E5148" stroke-width="2.8" stroke-linecap="round"/>
+        <g class="blossom-pulse" style="animation-delay:0.5s" transform="translate(115, 68) scale(1.05)">
+          <ellipse cx="0" cy="-10" rx="5.5" ry="9.5" fill="#FADCE3"/>
+          <ellipse cx="9.5" cy="-3" rx="5.5" ry="9.5" transform="rotate(72 9.5 -3)" fill="#F8C8D4"/>
+          <ellipse cx="6" cy="8.5" rx="5.5" ry="9.5" transform="rotate(144 6 8.5)" fill="#F2B5C4"/>
+          <ellipse cx="-6" cy="8.5" rx="5.5" ry="9.5" transform="rotate(216 -6 8.5)" fill="#FADCE3"/>
+          <ellipse cx="-9.5" cy="-3" rx="5.5" ry="9.5" transform="rotate(288 -9.5 -3)" fill="#F8C8D4"/>
+          <circle cx="0" cy="0" r="3.4" fill="#E88D9F"/>
+        </g>
+        <g class="blossom-pulse" style="animation-delay:1.4s" transform="translate(185, 108) scale(0.92)">
+          <ellipse cx="0" cy="-10" rx="5.5" ry="9.5" fill="#F8C8D4"/>
+          <ellipse cx="9.5" cy="-3" rx="5.5" ry="9.5" transform="rotate(72 9.5 -3)" fill="#FADCE3"/>
+          <ellipse cx="6" cy="8.5" rx="5.5" ry="9.5" transform="rotate(144 6 8.5)" fill="#F2B5C4"/>
+          <ellipse cx="-6" cy="8.5" rx="5.5" ry="9.5" transform="rotate(216 -6 8.5)" fill="#FADCE3"/>
+          <ellipse cx="-9.5" cy="-3" rx="5.5" ry="9.5" transform="rotate(288 -9.5 -3)" fill="#F8C8D4"/>
+          <circle cx="0" cy="0" r="3.2" fill="#D96B84"/>
+        </g>
+        <g class="blossom-pulse" style="animation-delay:2.1s" transform="translate(252, 120) scale(0.8)">
+          <ellipse cx="0" cy="-10" rx="5.5" ry="9.5" fill="#FADCE3"/>
+          <ellipse cx="9.5" cy="-3" rx="5.5" ry="9.5" transform="rotate(72 9.5 -3)" fill="#F8C8D4"/>
+          <ellipse cx="6" cy="8.5" rx="5.5" ry="9.5" transform="rotate(144 6 8.5)" fill="#FADCE3"/>
+          <ellipse cx="-6" cy="8.5" rx="5.5" ry="9.5" transform="rotate(216 -6 8.5)" fill="#F8C8D4"/>
+          <ellipse cx="-9.5" cy="-3" rx="5.5" ry="9.5" transform="rotate(288 -9.5 -3)" fill="#FADCE3"/>
+          <circle cx="0" cy="0" r="3" fill="#E88D9F"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- Nội dung trung tâm Welcome Screen -->
+    <div class="relative z-10 flex flex-col items-center text-center max-w-2xl mx-auto">
+      <!-- Minh họa SVG Cổng Torii Đỏ (朱鳥居) có hiệu ứng zoom-in 3D bước xuyên qua cổng -->
+      <div id="torii-portal-group" class="mb-4 drop-shadow-lg">
+        <svg class="w-64 h-56 md:w-80 md:h-64" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bóng đổ mặt đất -->
+          <ellipse cx="160" cy="245" rx="115" ry="10" fill="#D5C8BC" opacity="0.55"/>
+          <!-- Hai chân đế đá đen (Kamebara) -->
+          <rect x="74" y="218" width="28" height="24" rx="3" fill="#2C2826"/>
+          <rect x="218" y="218" width="28" height="24" rx="3" fill="#2C2826"/>
+          <!-- Hai cột trụ chính đỏ son (Hashira) -->
+          <rect x="80" y="58" width="16" height="162" fill="#C83E37"/>
+          <rect x="224" y="58" width="16" height="162" fill="#C83E37"/>
+          <!-- Ánh sáng nổi khối trên cột -->
+          <rect x="83" y="58" width="4" height="162" fill="#E56760" opacity="0.6"/>
+          <rect x="227" y="58" width="4" height="162" fill="#E56760" opacity="0.6"/>
+          <!-- Thanh ngang dưới (Nuki) -->
+          <rect x="44" y="92" width="232" height="14" rx="2" fill="#C83E37"/>
+          <rect x="44" y="92" width="232" height="3" fill="#E56760" opacity="0.5"/>
+          <!-- Chốt đen trên Nuki -->
+          <rect x="76" y="90" width="24" height="18" rx="1" fill="#2C2826" opacity="0.88"/>
+          <rect x="220" y="90" width="24" height="18" rx="1" fill="#2C2826" opacity="0.88"/>
+          <!-- Bảng gỗ thư pháp giữa cổng (Gakuzuka) -->
+          <rect x="142" y="62" width="36" height="40" rx="2.5" fill="#2C2826" stroke="#C83E37" stroke-width="2.5"/>
+          <text x="160" y="80" text-anchor="middle" fill="#F4D38B" font-family="Noto Serif, serif" font-size="9.5" font-weight="700">生化学</text>
+          <text x="160" y="93" text-anchor="middle" fill="#FAF7F2" font-family="Be Vietnam Pro, sans-serif" font-size="5.5" font-weight="600">HÓA SINH</text>
+          <!-- Thanh xà trên đỏ son (Shimaki) -->
+          <path d="M 28 56 Q 160 68 292 56 L 286 68 Q 160 78 34 68 Z" fill="#C83E37"/>
+          <!-- Mái xà trên màu đen cong đặc trưng (Kasagi) -->
+          <path d="M 18 42 Q 160 58 302 42 L 294 57 Q 160 70 26 57 Z" fill="#2C2826"/>
+          <!-- Dây thừng Shimenawa đung đưa nhẹ & giấy Shide trắng -->
+          <g class="shimenawa-sway">
+            <path d="M 96 106 Q 160 124 224 106" stroke="#C9A86A" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+            <path d="M 122 113 L 118 122 L 125 125 L 121 134" stroke="#FFFDF9" stroke-width="2.5" fill="none"/>
+            <path d="M 160 116 L 156 126 L 163 129 L 159 138" stroke="#FFFDF9" stroke-width="2.5" fill="none"/>
+            <path d="M 198 113 L 194 122 L 201 125 L 197 134" stroke="#FFFDF9" stroke-width="2.5" fill="none"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Khối chữ & nút xác nhận (mờ tan mượt khi bước vào cổng) -->
+      <div id="welcome-ui-copy" class="flex flex-col items-center">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-sakuraLight text-torii text-xs font-semibold tracking-wide mb-3 border border-sakura/30">
+          🌸 HỌC VIỆN GHI CHÚ NHẬT BẢN • PNT
+        </span>
+
+        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-sumi leading-tight mb-3">
+          Chào mừng bạn đến với<br class="sm:hidden"> Hóa Sinh Lâm Sàng
+        </h1>
+
+        <p class="text-sumiMuted text-sm sm:text-base max-w-xl mb-7 leading-relaxed">
+          <em>Bài giảng Đại học Y khoa Phạm Ngọc Thạch • Ghi chú phong cách Notion &amp; Obsidian</em>
+        </p>
+
+        <!-- Nút xác nhận bước qua cổng Torii tương tác chuột -->
+        <button id="enter-torii-btn" class="torii-btn text-white font-semibold px-9 py-4 rounded-full text-base sm:text-lg flex items-center gap-3 cursor-pointer">
+          <span>⛩️</span>
+          <span>Bước Qua Cổng Torii • Bắt Đầu Học</span>
+          <span class="text-amber-200 transition-transform duration-300">→</span>
+        </button>
+
+        <p class="mt-4 text-xs text-sumiMuted/80">
+          Di chuột qua nút để cảm nhận ánh sáng • Bấm để bước xuyên qua cổng Torii cùng tiếng sáo trúc Nhật Bản du dương
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. GIAO DIỆN CHÍNH HỌC VIỆN GHI CHÚ (MAIN APP)            -->
+  <!-- ========================================================= -->
+  <div id="main-app" class="min-h-screen flex flex-col opacity-0 transition-opacity duration-700">
+    <!-- Thanh tiêu đề trên cùng (Sticky Header) -->
+    <header class="sticky top-0 z-30 bg-washiCard/95 backdrop-blur-md border-b border-washiBorder shadow-sm">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <!-- Trái: Nút Menu Mobile + Logo Học viện -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-washiBorder bg-washi hover:bg-sakuraLight text-sumi transition-colors cursor-pointer" aria-label="Mở mục lục">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-xl sm:text-2xl shrink-0">⛩️</span>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-sm sm:text-base text-sumi truncate">Hóa Sinh Lâm Sàng</div>
+              <div class="text-[10px] sm:text-[11px] text-sumiMuted truncate hidden sm:block">ĐH Y khoa Phạm Ngọc Thạch • Ghi chú Nhật Bản</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Giữa: Thanh Kinh Nghiệm & Cấp Bậc Học Thuật Nhật Bản -->
+        <button id="exp-bar-trigger" class="flex-1 max-w-xs sm:max-w-sm bg-washi hover:bg-sakuraLight/40 border border-washiBorder rounded-xl px-3 py-1.5 text-left transition-colors cursor-pointer group" title="Bấm để xem lộ trình 8 cấp bậc học thuật Nhật Bản">
+          <div class="flex items-center justify-between gap-2 text-[11px] mb-1">
+            <span id="header-rank-name" class="font-bold text-torii truncate">Môn Sinh (門生)</span>
+            <span id="header-exp-text" class="font-semibold text-sumiMuted shrink-0">0 / 1200 EXP (0%)</span>
+          </div>
+          <div class="w-full h-2 bg-washiBorder/70 rounded-full overflow-hidden">
+            <div id="header-exp-fill" class="h-full bg-gradient-to-r from-sakura via-torii to-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </button>
+
+        <!-- Phải: Điều khiển Nhạc Sáo Trúc, SFX & Hoa Anh Đào -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button id="music-toggle-btn" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-washiBorder bg-washi hover:bg-sakuraLight text-xs font-medium text-sumi transition-colors cursor-pointer" title="Bật/Tắt nhạc sáo trúc Nhật Bản">
+            <span id="music-icon">🎋</span>
+            <span class="hidden md:inline" id="music-label">Bật nhạc</span>
+          </button>
+
+          <button id="sfx-toggle-btn" class="flex items-center gap-1 px-2 py-1.5 rounded-lg border border-washiBorder bg-washi hover:bg-sakuraLight text-xs font-medium text-sumi transition-colors cursor-pointer" title="Bật/Tắt âm thanh tương tác nút">
+            <span id="sfx-icon">🔔</span>
+            <span class="hidden xl:inline" id="sfx-label">SFX: Bật</span>
+          </button>
+
+          <select id="music-mode-select" class="hidden sm:block text-xs bg-washi border border-washiBorder rounded-lg px-2 py-1.5 text-sumi focus:outline-none focus:border-torii cursor-pointer" title="Chọn sắc thái nhạc sáo trúc">
+            <option value="sakura">🎋 Sáo Trúc Bình Minh</option>
+            <option value="kyoto">🌙 Sáo Trúc Đêm Trăng</option>
+          </select>
+
+          <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.45" class="hidden xl:block w-16 accent-torii cursor-pointer" title="Âm lượng nhạc nền">
+
+          <button id="sakura-toggle-btn" class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-washiBorder bg-sakuraLight text-torii text-xs font-medium hover:bg-sakura/20 transition-colors cursor-pointer" title="Bật/Tắt hiệu ứng hoa anh đào rơi">
+            🌸 <span class="hidden md:inline" id="sakura-label">Hoa: Bật</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Khung nội dung chính: Sidebar + Trình đọc sách -->
+    <div class="flex-1 max-w-[1440px] w-full mx-auto flex relative">
+      <!-- Lớp nền tối cho Mobile Sidebar -->
+      <div id="sidebar-backdrop" class="fixed inset-0 bg-sumi/40 backdrop-blur-[1px] z-30 hidden lg:hidden"></div>
+
+      <!-- Cột trái: Mục lục 13 Chương (Notion/Obsidian Sidebar) -->
+      <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-40 lg:z-20 w-72 sm:w-80 h-[calc(100vh-4rem)] bg-washiCard border-r border-washiBorder flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+        <!-- Ô tìm kiếm -->
+        <div class="p-3 border-b border-washiBorder">
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sumiMuted text-xs">🔍</span>
+            <input id="sidebar-search" type="text" placeholder="Tìm chương, từ khóa, #tag..."
+              class="w-full pl-8 pr-3 py-2 text-xs rounded-xl bg-washi border border-washiBorder text-sumi placeholder:text-sumiMuted/70 focus:outline-none focus:border-torii transition-colors">
+          </div>
+        </div>
+
+        <!-- Danh sách 13 Chương -->
+        <nav id="chapter-list" class="flex-1 overflow-y-auto p-2.5 space-y-1"></nav>
+
+        <!-- Thống kê tiến độ & Đồng hồ đọc bài -->
+        <div class="p-3 border-t border-washiBorder bg-washi/70 text-xs space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sumiMuted">💮 Chương hoàn thành:</span>
+            <span id="stat-chapters" class="font-bold text-torii">0 / 13</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-sumiMuted">🎯 Lượng giá đúng:</span>
+            <span id="stat-quizzes" class="font-bold text-matcha">0 / 65</span>
+          </div>
+          <div class="pt-1.5 border-t border-washiBorder flex items-center justify-between text-[11px] text-indigoAi font-medium">
+            <span id="reading-timer">⏱ 00:00 / 05:00</span>
+            <span class="text-sumiMuted">+15 EXP / 5p</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Cột phải: Nội dung chi tiết chương đang đọc -->
+      <main class="flex-1 min-w-0 px-3 sm:px-6 lg:px-10 py-6">
+        <div id="chapter-container" class="max-w-4xl mx-auto"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 3. MODAL LỘ TRÌNH 8 CẤP BẬC HỌC THUẬT NHẬT BẢN            -->
+  <!-- ========================================================= -->
+  <div id="rank-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sumi/50 backdrop-blur-sm">
+    <div class="bg-washiCard border border-washiBorder rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-washiBorder flex items-center justify-between bg-sakuraLight/40">
+        <div>
+          <h3 class="font-display font-bold text-lg text-sumi flex items-center gap-2">
+            <span>🏮</span> Lộ trình 8 Cấp bậc Học thuật
+          </h3>
+          <p class="text-xs text-sumiMuted">Tích lũy EXP bằng đọc bài (+15), hoàn thành chương (+40) &amp; làm lượng giá (+10).</p>
+        </div>
+        <button id="close-rank-modal" class="p-1.5 rounded-lg hover:bg-washiBorder/50 text-sumiMuted hover:text-sumi cursor-pointer" aria-label="Đóng">✕</button>
+      </div>
+      <div id="rank-list-body" class="p-4 overflow-y-auto space-y-2.5"></div>
+      <div class="px-5 py-3 border-t border-washiBorder bg-washi/60 flex items-center justify-between">
+        <span class="text-[11px] text-sumiMuted">Tiến độ tự động lưu trên trình duyệt</span>
+        <button id="reset-progress-btn" class="text-xs font-semibold text-torii hover:underline cursor-pointer">Đặt lại tiến độ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: AUDIO, SAKURA, EXP, 13 CHAPTERS DATA & LOGIC  -->
+  <!-- ========================================================= -->
+  <script>
+    /* =========================================================================
+       1. DỮ LIỆU 8 CẤP BẬC HỌC THUẬT NHẬT BẢN (MAX = 1200 EXP)
+       ========================================================================= */
+    const MAX_EXP = 1200;
+    const RANKS = [
+      { pct: 0,   exp: 0,    name: 'Môn Sinh',          jp: '門生 • Monsei',     desc: 'Người mới bước qua cổng học viện' },
+      { pct: 15,  exp: 180,  name: 'Học Đồ',            jp: '学徒 • Gakuto',     desc: 'Khởi đầu nghiên cứu sinh hóa' },
+      { pct: 30,  exp: 360,  name: 'Thư Sinh',          jp: '書生 • Shosei',     desc: 'Nắm vững nền tảng chuyển hóa' },
+      { pct: 45,  exp: 540,  name: 'Nghiên Cứu Sinh',   jp: '研究生 • Kenkyūsei', desc: 'Tinh thông biện luận xét nghiệm' },
+      { pct: 60,  exp: 720,  name: 'Trợ Giáo',          jp: '助教 • Jokyō',      desc: 'Vững vàng lâm sàng nội – ngoại' },
+      { pct: 75,  exp: 900,  name: 'Học Sĩ / Bác Sĩ',   jp: '博士 • Hakase',     desc: 'Chuyên sâu hóa sinh bệnh lý' },
+      { pct: 90,  exp: 1080, name: 'Sư Phạm',           jp: '師範 • Shihan',     desc: 'Bậc thầy diễn giải cận lâm sàng' },
+      { pct: 100, exp: 1200, name: 'Đại Sư Hóa Sinh',   jp: '大師 • Daishi',     desc: 'Viên mãn toàn thư Hóa Sinh Lâm Sàng' }
+    ];
+
+    /* =========================================================================
+       2. TRẠNG THÁI LƯU TRỮ (LOCALSTORAGE)
+       ========================================================================= */
+    const STORAGE_KEY = 'hsls_pnt_japan_v1';
+    let state = {
+      exp: 0,
+      completedChapters: [], // mảng id chương đã đóng dấu Hanko
+      correctQuizzes: {},    // { "1-0": true, ... }
+      notes: {},             // { "1": "ghi chú cá nhân..." }
+      currentChapterId: 1,
+      readingSeconds: 0      // đếm tới 300s -> +15 EXP
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) { console.warn('Không thể đọc localStorage:', e); }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { console.warn('Không thể lưu localStorage:', e); }
+    }
+
+    function getCurrentRank(expVal) {
+      let current = RANKS[0];
+      for (const r of RANKS) {
+        if (expVal >= r.exp) current = r;
+      }
+      return current;
+    }
+
+    /* =========================================================================
+       3. HỆ THỐNG ÂM THANH NHẬT BẢN CAO CẤP (SÁO TRÚC SHAKUHACHI + REVERB + SFX)
+       ========================================================================= */
+    const JapaneseAudio = {
+      ctx: null,
+      masterGain: null,
+      reverbNode: null,
+      noiseBuffer: null,
+      isPlaying: false,
+      sfxEnabled: true,
+      mode: 'sakura', // 'sakura' (Sáo Trúc Bình Minh) | 'kyoto' (Sáo Trúc Đêm Trăng)
+      volume: 0.45,
+      melodyTimer: null,
+      padTimer: null,
+      chimeTimer: null,
+      melodyStep: 0,
+      padStep: 0,
+      lastFluteFreq: 392.0,
+      lastHoverTime: 0,
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.volume;
+          this.masterGain.connect(this.ctx.destination);
+
+          // Tạo bộ vang Reverb mềm mại như sân vườn Kyoto (Impulse Response 2.4s)
+          const rate = this.ctx.sampleRate;
+          const length = Math.floor(rate * 2.4);
+          const impulse = this.ctx.createBuffer(2, length, rate);
+          for (let ch = 0; ch < 2; ch++) {
+            const data = impulse.getChannelData(ch);
+            for (let i = 0; i < length; i++) {
+              const decay = Math.pow(1 - i / length, 2.8);
+              data[i] = (Math.random() * 2 - 1) * decay * 0.35;
+            }
+          }
+          this.reverbNode = this.ctx.createConvolver();
+          this.reverbNode.buffer = impulse;
+          const reverbGain = this.ctx.createGain();
+          reverbGain.gain.value = 0.42;
+          this.reverbNode.connect(reverbGain);
+          reverbGain.connect(this.masterGain);
+
+          // Tạo Noise Buffer cho tiếng hơi thở sáo trúc & làn gió xuân
+          const nLen = Math.floor(rate * 2.0);
+          this.noiseBuffer = this.ctx.createBuffer(1, nLen, rate);
+          const nData = this.noiseBuffer.getChannelData(0);
+          for (let i = 0; i < nLen; i++) nData[i] = Math.random() * 2 - 1;
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+
+      setVolume(val) {
+        this.volume = val;
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(val, this.ctx.currentTime, 0.08);
+        }
+      },
+
+      // Lớp 1: Sáo trúc Nhật Bản (Shakuhachi / Shinobue) mượt mà, có hơi thở, vibrato & portamento
+      playFluteNote(freq, duration = 2.6, gainLevel = 0.14) {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+
+        const oscMain = this.ctx.createOscillator();
+        const oscWarm = this.ctx.createOscillator();
+        oscMain.type = 'sine';
+        oscWarm.type = 'triangle';
+
+        // Luyến láy portamento mượt từ nốt trước
+        const startFreq = this.lastFluteFreq ? (this.lastFluteFreq * 0.15 + freq * 0.85) : freq * 0.985;
+        oscMain.frequency.setValueAtTime(startFreq, now);
+        oscMain.frequency.exponentialRampToValueAtTime(freq, now + 0.16);
+        oscWarm.frequency.setValueAtTime(startFreq, now);
+        oscWarm.frequency.exponentialRampToValueAtTime(freq, now + 0.16);
+        this.lastFluteFreq = freq;
+
+        // Vibrato nhẹ nhàng (~4.7Hz tăng dần sau attack)
+        const lfo = this.ctx.createOscillator();
+        const lfoGain = this.ctx.createGain();
+        lfo.frequency.value = 4.7;
+        lfoGain.gain.setValueAtTime(0.0, now);
+        lfoGain.gain.linearRampToValueAtTime(freq * 0.0085, now + 0.55);
+        lfo.connect(lfoGain);
+        lfoGain.connect(oscMain.frequency);
+        lfoGain.connect(oscWarm.frequency);
+
+        // Bộ lọc thông thấp ấm áp loại bỏ hoàn toàn âm chói
+        const lpFilter = this.ctx.createBiquadFilter();
+        lpFilter.type = 'lowpass';
+        lpFilter.frequency.setValueAtTime(freq * 2.4, now);
+        lpFilter.Q.value = 0.7;
+
+        const warmMix = this.ctx.createGain();
+        warmMix.gain.value = 0.18;
+
+        const env = this.ctx.createGain();
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(gainLevel, now + 0.32);
+        env.gain.setValueAtTime(gainLevel * 0.88, now + duration * 0.65);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        oscMain.connect(lpFilter);
+        oscWarm.connect(warmMix);
+        warmMix.connect(lpFilter);
+        lpFilter.connect(env);
+        env.connect(this.masterGain);
+        env.connect(this.reverbNode);
+
+        // Tiếng hơi thở sáo êm dịu (bandpass-filtered soft noise hòa rất nhỏ)
+        const breathSrc = this.ctx.createBufferSource();
+        breathSrc.buffer = this.noiseBuffer;
+        breathSrc.loop = true;
+        const breathFilter = this.ctx.createBiquadFilter();
+        breathFilter.type = 'bandpass';
+        breathFilter.frequency.value = freq * 2.0;
+        breathFilter.Q.value = 3.2;
+        const breathEnv = this.ctx.createGain();
+        breathEnv.gain.setValueAtTime(0.0001, now);
+        breathEnv.gain.linearRampToValueAtTime(gainLevel * 0.11, now + 0.22);
+        breathEnv.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.9);
+        breathSrc.connect(breathFilter);
+        breathFilter.connect(breathEnv);
+        breathEnv.connect(this.reverbNode);
+
+        oscMain.start(now);
+        oscWarm.start(now);
+        lfo.start(now);
+        breathSrc.start(now);
+
+        oscMain.stop(now + duration + 0.1);
+        oscWarm.stop(now + duration + 0.1);
+        lfo.stop(now + duration + 0.1);
+        breathSrc.stop(now + duration + 0.1);
+      },
+
+      // Lớp 2: Đệm không gian ấm áp (Warm Ethereal Pad - hợp âm rải dài dập dìu)
+      playWarmPad(chordFreqs, duration = 6.5) {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const lp = this.ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 650;
+
+        const padGain = this.ctx.createGain();
+        padGain.gain.setValueAtTime(0.0001, now);
+        padGain.gain.linearRampToValueAtTime(0.048, now + 1.8);
+        padGain.gain.setValueAtTime(0.042, now + duration - 2.0);
+        padGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        lp.connect(padGain);
+        padGain.connect(this.masterGain);
+        padGain.connect(this.reverbNode);
+
+        chordFreqs.forEach((f, idx) => {
+          const osc = this.ctx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.value = f * (1 + (idx % 2 === 0 ? 0.0018 : -0.0018));
+          osc.connect(lp);
+          osc.start(now);
+          osc.stop(now + duration + 0.1);
+        });
+      },
+
+      // Lớp 3: Điểm xuyết giọt nước suối / chuông thủy tinh rất thưa & êm
+      playWaterHarmonic(freq) {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const env = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.032, now + 0.065);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+        osc.connect(env);
+        env.connect(this.reverbNode);
+        osc.start(now);
+        osc.stop(now + 2.7);
+      },
+
+      start() {
+        this.init();
+        if (this.isPlaying) return;
+        this.isPlaying = true;
+        this.scheduleMelody();
+        this.schedulePad();
+        this.scheduleWater();
+        updateMusicUI();
+      },
+
+      stop() {
+        this.isPlaying = false;
+        clearTimeout(this.melodyTimer);
+        clearTimeout(this.padTimer);
+        clearTimeout(this.chimeTimer);
+        updateMusicUI();
+      },
+
+      toggle() {
+        if (this.isPlaying) this.stop();
+        else this.start();
+      },
+
+      scheduleMelody() {
+        if (!this.isPlaying) return;
+        // Thang âm ngũ cung Nhật Bản (Yo scale: D4, E4, G4, A4, B4, D5, E5, G5)
+        const dawnScale = [293.66, 329.63, 392.00, 440.00, 493.88, 587.33, 659.25, 783.99];
+        const dawnPhrase = [2, 3, 5, -1, 4, 3, 2, -1, 0, 2, 3, 4, 5, -1, 3, 2, 0, -1];
+        // Thang âm Hirajoshi êm dịu (D4, Eb4, G4, A4, Bb4, D5)
+        const nightScale = [293.66, 311.13, 392.00, 440.00, 466.16, 587.33];
+        const nightPhrase = [2, 3, 5, -1, 4, 3, 2, 1, 0, -1, 2, 4, 3, -1];
+
+        const isDawn = this.mode === 'sakura';
+        const scale = isDawn ? dawnScale : nightScale;
+        const phrase = isDawn ? dawnPhrase : nightPhrase;
+        const noteIdx = phrase[this.melodyStep % phrase.length];
+        this.melodyStep++;
+
+        if (noteIdx >= 0) {
+          const dur = isDawn ? (2.2 + Math.random() * 1.1) : (2.8 + Math.random() * 1.2);
+          this.playFluteNote(scale[noteIdx], dur, 0.13);
+          this.melodyTimer = setTimeout(() => this.scheduleMelody(), dur * 920);
+        } else {
+          this.melodyTimer = setTimeout(() => this.scheduleMelody(), 1500 + Math.random() * 900);
+        }
+      },
+
+      schedulePad() {
+        if (!this.isPlaying) return;
+        const chords = [
+          [146.83, 220.00, 293.66, 329.63],
+          [123.47, 185.00, 246.94, 293.66],
+          [196.00, 246.94, 293.66, 369.99],
+          [110.00, 164.81, 220.00, 293.66]
+        ];
+        this.playWarmPad(chords[this.padStep % chords.length], 6.8);
+        this.padStep++;
+        this.padTimer = setTimeout(() => this.schedulePad(), 5800);
+      },
+
+      scheduleWater() {
+        if (!this.isPlaying) return;
+        const notes = [587.33, 659.25, 783.99, 880.00, 1174.66];
+        this.playWaterHarmonic(notes[Math.floor(Math.random() * notes.length)]);
+        this.chimeTimer = setTimeout(() => this.scheduleWater(), 4200 + Math.random() * 3500);
+      },
+
+      /* ---------- CÁC HIỆU ỨNG ÂM THANH (SFX) NHẸ NHÀNG ---------- */
+      playHover() {
+        if (!this.sfxEnabled || !this.ctx) return;
+        const nowMs = performance.now();
+        if (nowMs - this.lastHoverTime < 120) return;
+        this.lastHoverTime = nowMs;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const env = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.exponentialRampToValueAtTime(784, now + 0.09);
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.025, now + 0.04);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+        osc.connect(env);
+        env.connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      },
+
+      playClick() {
+        if (!this.sfxEnabled) return;
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const lp = this.ctx.createBiquadFilter();
+          const env = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(290, now + 0.08);
+          lp.type = 'lowpass';
+          lp.frequency.value = 900;
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(0.06, now + 0.02);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+          osc.connect(lp);
+          lp.connect(env);
+          env.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } catch (e) {}
+      },
+
+      playPortalEnter() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          [392.0, 587.33, 783.99].forEach((f, idx) => {
+            const osc = this.ctx.createOscillator();
+            const env = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = f;
+            env.gain.setValueAtTime(0.0001, now + idx * 0.08);
+            env.gain.linearRampToValueAtTime(0.11 / (idx + 1), now + idx * 0.08 + 0.06);
+            env.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+            osc.connect(env);
+            env.connect(this.masterGain);
+            env.connect(this.reverbNode);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + 3.3);
+          });
+          const windSrc = this.ctx.createBufferSource();
+          windSrc.buffer = this.noiseBuffer;
+          const wf = this.ctx.createBiquadFilter();
+          wf.type = 'bandpass';
+          wf.frequency.setValueAtTime(350, now);
+          wf.frequency.exponentialRampToValueAtTime(1100, now + 0.9);
+          wf.frequency.exponentialRampToValueAtTime(420, now + 1.6);
+          wf.Q.value = 1.6;
+          const wEnv = this.ctx.createGain();
+          wEnv.gain.setValueAtTime(0.0001, now);
+          wEnv.gain.linearRampToValueAtTime(0.075, now + 0.45);
+          wEnv.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
+          windSrc.connect(wf);
+          wf.connect(wEnv);
+          wEnv.connect(this.masterGain);
+          windSrc.start(now);
+          windSrc.stop(now + 1.7);
+        } catch (e) {}
+      },
+
+      playCorrect() {
+        if (!this.sfxEnabled) return;
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          [440, 587.33, 783.99].forEach((f, i) => {
+            const osc = this.ctx.createOscillator();
+            const env = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = f;
+            env.gain.setValueAtTime(0.0001, now + i * 0.09);
+            env.gain.linearRampToValueAtTime(0.07, now + i * 0.09 + 0.04);
+            env.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.65);
+            osc.connect(env);
+            env.connect(this.masterGain);
+            env.connect(this.reverbNode);
+            osc.start(now + i * 0.09);
+            osc.stop(now + i * 0.09 + 0.7);
+          });
+        } catch (e) {}
+      },
+
+      playWrong() {
+        if (!this.sfxEnabled) return;
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const env = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(195, now + 0.22);
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(0.065, now + 0.04);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+          osc.connect(env);
+          env.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } catch (e) {}
+      },
+
+      playComplete() {
+        if (!this.sfxEnabled) return;
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          [293.66, 440.0, 587.33, 739.99].forEach((f, i) => {
+            const osc = this.ctx.createOscillator();
+            const env = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = f;
+            env.gain.setValueAtTime(0.0001, now + i * 0.07);
+            env.gain.linearRampToValueAtTime(0.075, now + i * 0.07 + 0.05);
+            env.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+            osc.connect(env);
+            env.connect(this.masterGain);
+            env.connect(this.reverbNode);
+            osc.start(now + i * 0.07);
+            osc.stop(now + 1.9);
+          });
+        } catch (e) {}
+      }
+    };
+
+    /* =========================================================================
+       4. HIỆU ỨNG HOA ANH ĐÀO 60FPS RETINA-SHARP & 3D WARP BAY NGƯỢC VỀ MÌNH
+       ========================================================================= */
+    const SakuraEffect = {
+      canvas: null,
+      ctx: null,
+      petals: [],
+      warpPetals: [],
+      enabled: true,
+      isWarping: false,
+      mouseX: -999,
+      mouseY: -999,
+      lastTime: 0,
+      windPhase: 0,
+
+      init() {
+        this.canvas = document.getElementById('sakura-canvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        window.addEventListener('mousemove', (e) => {
+          this.mouseX = e.clientX;
+          this.mouseY = e.clientY;
+        });
+        this.petals = Array.from({ length: 36 }, () => this.createPetal(true));
+        this.lastTime = performance.now();
+        requestAnimationFrame((t) => this.loop(t));
+      },
+
+      resize() {
+        if (!this.canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.canvas.width = window.innerWidth * dpr;
+        this.canvas.height = window.innerHeight * dpr;
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      },
+
+      createPetal(randomY = false) {
+        const depth = Math.random();
+        const fromBranch = !randomY && Math.random() < 0.65;
+        return {
+          x: fromBranch ? (Math.random() < 0.5 ? Math.random() * 260 : window.innerWidth - Math.random() * 260) : Math.random() * window.innerWidth,
+          y: randomY ? Math.random() * window.innerHeight : (fromBranch ? 30 + Math.random() * 90 : -20),
+          size: 4.5 + depth * 6.5,
+          speedY: 26 + depth * 36,
+          speedX: 22 + depth * 28,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 1.9,
+          tumble: Math.random() * Math.PI * 2,
+          tumbleSpeed: 1.5 + Math.random() * 2.2,
+          opacity: 0.35 + depth * 0.5,
+          color: depth > 0.6 ? '#F6B8C8' : (depth > 0.3 ? '#F2A3B8' : '#FADCE3')
+        };
+      },
+
+      triggerPortalWarp() {
+        this.isWarping = true;
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight * 0.45;
+        this.warpPetals = Array.from({ length: 140 }, () => {
+          const theta = Math.random() * Math.PI * 2;
+          const speed = 180 + Math.random() * 520;
+          return {
+            x: cx + (Math.random() - 0.5) * 90,
+            y: cy + (Math.random() - 0.5) * 90,
+            vx: Math.cos(theta) * speed,
+            vy: Math.sin(theta) * speed,
+            z: 0.15 + Math.random() * 0.7,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 6,
+            color: Math.random() > 0.45 ? '#F6B8C8' : '#FADCE3'
+          };
+        });
+      },
+
+      setReadingMode() {
+        this.isWarping = false;
+        this.warpPetals = [];
+        this.petals = this.petals.slice(0, 14);
+      },
+
+      drawPetalShape(ctx, size, color, opacity, angle, scaleY) {
+        ctx.save();
+        ctx.globalAlpha = opacity;
+        ctx.rotate(angle);
+        ctx.scale(1, scaleY);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(size, -size * 0.65, size * 1.25, size * 0.8, 0, size * 1.45);
+        ctx.bezierCurveTo(-size * 1.25, size * 0.8, -size, -size * 0.65, 0, 0);
+        ctx.fill();
+        ctx.restore();
+      },
+
+      loop(now) {
+        const dt = Math.min((now - this.lastTime) / 1000, 0.05);
+        this.lastTime = now;
+        this.windPhase += dt * 0.9;
+        const windGust = Math.sin(this.windPhase) * 28 + Math.cos(this.windPhase * 0.45) * 16;
+
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        this.ctx.clearRect(0, 0, w, h);
+
+        if (this.isWarping) {
+          for (const p of this.warpPetals) {
+            p.x += p.vx * dt * (1 + p.z * 1.6);
+            p.y += p.vy * dt * (1 + p.z * 1.6);
+            p.z += dt * 1.45;
+            p.angle += p.spin * dt;
+            const sz = 4 + p.z * 11;
+            const alpha = Math.min(0.95, 0.25 + p.z * 0.65);
+            this.ctx.save();
+            this.ctx.translate(p.x, p.y);
+            this.drawPetalShape(this.ctx, sz, p.color, alpha, p.angle, 0.72);
+            this.ctx.restore();
+          }
+        } else if (this.enabled) {
+          for (const p of this.petals) {
+            const dx = p.x - this.mouseX;
+            const dy = p.y - this.mouseY;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 11000 && distSq > 1) {
+              const force = (1 - Math.sqrt(distSq) / 105) * 95 * dt;
+              p.x += (dx / Math.sqrt(distSq)) * force;
+              p.y += (dy / Math.sqrt(distSq)) * force * 0.5;
+            }
+
+            p.y += p.speedY * dt;
+            p.x += (p.speedX + windGust) * dt;
+            p.angle += p.spin * dt;
+            p.tumble += p.tumbleSpeed * dt;
+
+            if (p.y > h + 24 || p.x > w + 28 || p.x < -28) {
+              Object.assign(p, this.createPetal(false));
+            }
+
+            this.ctx.save();
+            this.ctx.translate(p.x, p.y);
+            this.drawPetalShape(this.ctx, p.size, p.color, p.opacity, p.angle, 0.45 + Math.abs(Math.cos(p.tumble)) * 0.55);
+            this.ctx.restore();
+          }
+        }
+        requestAnimationFrame((t) => this.loop(t));
+      }
+    };
+
+    /* =========================================================================
+       5. DỮ LIỆU ĐẦY ĐỦ 13 CHƯƠNG SÁCH HÓA SINH LÂM SÀNG (PNT) + 65 CÂU LƯỢNG GIÁ
+       ========================================================================= */
+    const CHAPTERS = [
+      /* ==================== CHƯƠNG 1 ==================== */
+      {
+        id: 1,
+        part: 'main',
+        code: 'Chương 1',
+        title: 'Đại cương về xét nghiệm Hóa sinh lâm sàng và biện luận kết quả',
+        author: 'TS.BS. Nguyễn Hữu Ngọc Tuấn',
+        readTime: '16 phút',
+        tags: ['#DaiCuong', '#Biomarker', '#KhoangThamChieu', '#TruocXetNghiem', '#ROC', '#IQC_EQA'],
+        objectives: [
+          'Trình bày vai trò của xét nghiệm hóa sinh lâm sàng và khái niệm chỉ dấu sinh học (biomarker).',
+          'Phân tích các yếu tố ảnh hưởng trong giai đoạn trước xét nghiệm (biến thiên sinh học & thu thập mẫu).',
+          'Phân biệt khoảng tham chiếu, điểm cắt (cut-off) và giới hạn quyết định lâm sàng.',
+          'Nắm vững các khái niệm thống kê (độ đúng, độ chụm, độ nhạy, độ đặc hiệu, PPV, NPV, LR) và quản lý chất lượng.'
+        ],
+        summary: 'Xét nghiệm hóa sinh hỗ trợ toàn diện từ sàng lọc, chẩn đoán, tiên lượng đến theo dõi điều trị. Giai đoạn trước xét nghiệm chiếm 60–70% sai sót. Khoảng tham chiếu chỉ phủ 95% người khỏe mạnh nên chỉ định tràn lan dễ tạo bất thường giả.',
+        sections: [
+          {
+            id: 'c1-1',
+            heading: '1. Tổng quan & Chỉ dấu sinh học (Biomarker)',
+            html: `
+              <ul>
+                <li><strong>5 ứng dụng lâm sàng chính</strong>: Sàng lọc bệnh (screening), Chẩn đoán xác định/loại trừ, Đánh giá mức độ nặng &amp; tiên lượng, Theo dõi diễn tiến bệnh &amp; đáp ứng điều trị, và Nghiên cứu khoa học.</li>
+                <li><strong>Chỉ dấu sinh học (Biomarker)</strong>: Là đặc tính sinh học có thể đo lường khách quan phản ánh quá trình sinh lý bình thường, quá trình bệnh lý hoặc đáp ứng với can thiệp điều trị.</li>
+              </ul>
+              <div class="callout callout-warning">
+                <div class="callout-title">⚠️ Tại sao Chỉ dấu sinh học lý tưởng KHÔNG tồn tại?</div>
+                <p class="mb-0">Vì không có một xét nghiệm đơn lẻ nào thỏa mãn đồng thời cả 3 nhóm yêu cầu: <mark class="hl-pink">chuẩn hóa hoàn hảo về kỹ thuật, chi phí thấp dễ tiếp cận, và giá trị lâm sàng tuyệt đối (độ nhạy 100% &amp; độ đặc hiệu 100%)</mark>.</p>
+              </div>
+            `
+          },
+          {
+            id: 'c1-2',
+            heading: '2. Các yếu tố ảnh hưởng đến kết quả xét nghiệm',
+            html: `
+              <h3>2.1. Giai đoạn trước xét nghiệm (Chiếm tỷ lệ sai sót cao nhất ~60–70%)</h3>
+              <p><strong>a) Biến thiên sinh học cá thể:</strong></p>
+              <ul>
+                <li><strong>Chu kỳ ngày đêm</strong>: Cortisol cao nhất lúc 6–8h sáng, thấp nhất nửa đêm; sắt huyết thanh cao buổi sáng.</li>
+                <li><strong>Luyện tập thể lực</strong>: Gắng sức làm tăng <mark class="hl-yellow">CK, AST, LDH</mark>, creatinin và acid uric.</li>
+                <li><strong>Stress tâm lý/thể chất</strong>: Kích thích trục hạ đồi – tuyến yên – thượng thận làm tăng ACTH, cortisol, catecholamin, glucose.</li>
+                <li><strong>Chế độ ăn &amp; nhịn đói</strong>: Ăn no làm tăng glucose, TG, đục huyết thanh. Nhịn đói kéo dài &gt;48h làm giảm glucose, tăng thể ceton, bilirubin gián tiếp và acid béo tự do.</li>
+                <li><strong>Rượu bia</strong>: Uống rượu mạn tính làm tăng <mark class="hl-pink">GGT, acid uric, Triglycerid</mark>, AST/ALT.</li>
+                <li><strong>Tuổi, giới, béo phì, hút thuốc &amp; thuốc đang dùng</strong>: Tuổi tăng làm cholesterol tăng khoảng <mark class="hl-blue">+0,05 mmol/L/năm</mark> và TG tăng <mark class="hl-blue">+0,02 mmol/L/năm</mark>; nam có CK, creatinin, acid uric cao hơn nữ.</li>
+              </ul>
+              <p><strong>b) Quá trình thu thập &amp; bảo quản bệnh phẩm:</strong></p>
+              <ul>
+                <li><strong>Buộc garô kéo dài (&gt;1 phút)</strong>: Gây ứ máu tĩnh mạch, cô đặc máu, chuyển hóa yếm khí làm <mark class="hl-pink">tăng lactat, giảm pH, tăng giả K+, Ca++, Mg++</mark> và protein toàn phần.</li>
+                <li><strong>Tư thế lấy mẫu</strong>: Tư thế đứng so với nằm làm tăng nồng độ các đại phân tử (albumin, protein, cholesterol) do dịch thoát ra khoang kẽ.</li>
+                <li><strong>Thời gian lưu giữ</strong>: Mẫu khí máu để ở nhiệt độ phòng <mark class="hl-pink">&gt;30 phút</mark> làm tế bào tiếp tục tiêu thụ O2 và sinh CO2 → <mark class="hl-pink">giảm pH, giảm PO2, tăng PCO2</mark>.</li>
+                <li><strong>Tan huyết (Hemolysis)</strong>: Giải phóng chất nội bào hồng cầu làm tăng giả nghiêm trọng <mark class="hl-pink">K+, phosphat, AST (GOT), LDH, creatinin</mark>.</li>
+                <li><strong>Chất chống đông &amp; tiêm truyền</strong>: Tuyệt đối không lấy máu cùng tay đang truyền dịch (gây pha loãng hoặc tăng giả glucose/điện giải).</li>
+              </ul>
+              <h3>2.2. Giai đoạn xét nghiệm</h3>
+              <p>Phụ thuộc vào hệ thống máy phân tích (hiệu chuẩn, bảo trì), chất lượng hóa chất/thuốc thử và tay nghề kỹ thuật viên.</p>
+            `
+          },
+          {
+            id: 'c1-3',
+            heading: '3. Khoảng tham chiếu (Reference Interval)',
+            html: `
+              <p>Theo chuẩn CLSI, <strong>khoảng tham chiếu</strong> là khoảng giá trị chứa <mark class="hl-yellow">95% kết quả của một quần thể tham chiếu khỏe mạnh</mark> (thường xây dựng theo phân bố Gauss: <strong>Mean ± 2SD</strong>). Điều này đồng nghĩa có <strong>5% người hoàn toàn khỏe mạnh</strong> vẫn có kết quả nằm ngoài khoảng tham chiếu.</p>
+              <div class="callout callout-tip">
+                <div class="callout-title">💡 Công thức xác suất hay thi</div>
+                <p class="mb-0">Nếu một người khỏe mạnh làm đồng thời <em>n</em> xét nghiệm độc lập (mỗi XN phủ 95%), xác suất cả <em>n</em> kết quả đều bình thường là <strong>0,95<sup>n</sup></strong>. Với 20 thông số: <mark class="hl-pink">0,95<sup>20</sup> ≈ 0,358 (36%)</mark>!</p>
+              </div>
+              <div class="study-table-wrap">
+                <table class="study-table">
+                  <thead>
+                    <tr><th>Khái niệm</th><th>Bản chất</th><th>Ví dụ lâm sàng</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Khoảng tham chiếu</strong></td><td>Mô tả 95% người khỏe mạnh (thống kê)</td><td>AST: 10–35 U/L; Ure: 2,5–7,5 mmol/L</td></tr>
+                    <tr><td><strong>Điểm cắt (Cut-off)</strong></td><td>Ngưỡng phân loại dương/âm tối ưu (đường cong ROC)</td><td>Troponin bách phân vị thứ 99th</td></tr>
+                    <tr><td><strong>Giới hạn quyết định lâm sàng</strong></td><td>Ngưỡng để bác sĩ chẩn đoán hoặc can thiệp điều trị</td><td>Glucose đói ≥ 7,0 mmol/L (ĐTĐ); LDL-c &lt; 70 mg/dL</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            id: 'c1-4',
+            heading: '4. Những cạm bẫy trong biện luận kết quả xét nghiệm',
+            html: `
+              <ul>
+                <li><strong>Sai sót tiền phân tích</strong>: Nhầm mẫu, tan huyết, không nhịn đói, garô lâu.</li>
+                <li><strong>Khác biệt khoảng tham chiếu giữa các phòng xét nghiệm</strong>: Do khác phương pháp đo, máy móc và quần thể.</li>
+                <li><strong>Hệ số biến thiên (CV%)</strong>: <mark class="hl-blue">CV% = (SD / Mean) × 100</mark> đánh giá độ chụm của xét nghiệm.</li>
+                <li><strong>Biến thiên sinh học nội cá thể (CV<sub>i</sub>)</strong>: Để khẳng định hai kết quả liên tiếp thay đổi thật (độ tin cậy ~80%), mức thay đổi phải <mark class="hl-pink">&gt; 2 × CV<sub>i</sub></mark>. Ví dụ: Cholesterol toàn phần có CV<sub>i</sub> = 8% → mức giảm 20% (&gt; 16%) được xem là giảm thật sự có ý nghĩa.</li>
+                <li><strong>Động học &amp; đời sống phân tử</strong>: Chỉ định lặp lại quá sớm sẽ không thấy thay đổi. Ví dụ: <mark class="hl-green">HbA1c</mark> cần theo dõi mỗi 2–3 tháng (đời sống hồng cầu ~120 ngày); <mark class="hl-green">AFP</mark> có T<sub>1/2</sub> ~4 ngày.</li>
+              </ul>
+            `
+          },
+          {
+            id: 'c1-5',
+            heading: '5. Khái niệm thống kê & Quản lý chất lượng xét nghiệm',
+            html: `
+              <ul>
+                <li><strong>Độ đúng (Trueness)</strong>: Mức độ gần với giá trị thật — phản ánh <mark class="hl-yellow">lỗi hệ thống (bias)</mark>.</li>
+                <li><strong>Độ chính xác / Độ chụm (Precision)</strong>: Mức độ lặp lại gần nhau giữa các lần đo — phản ánh <mark class="hl-yellow">lỗi ngẫu nhiên (SD, CV%)</mark>.</li>
+                <li><strong>Độ xác thực (Accuracy)</strong>: Kết hợp cả độ đúng và độ chụm.</li>
+                <li><strong>4 trạng thái chẩn đoán</strong>: Dương thật (TP), Dương giả (FP), Âm thật (TN), Âm giả (FN).</li>
+                <li><strong>Độ nhạy (Sensitivity)</strong> = TP / (TP + FN) → cao giúp <em>loại trừ</em> bệnh (SnNout).</li>
+                <li><strong>Độ đặc hiệu (Specificity)</strong> = TN / (TN + FP) → cao giúp <em>xác định</em> bệnh (SpPin).</li>
+                <li><strong>PPV &amp; NPV</strong>: Phụ thuộc mạnh vào <em>tỷ lệ lưu hành bệnh (prevalence)</em> trong quần thể.</li>
+                <li><strong>Tỷ số khả dĩ (LR+, LR-)</strong>: Không phụ thuộc tỷ lệ lưu hành; LR+ = Se / (1 - Sp).</li>
+              </ul>
+              <details class="notion-toggle">
+                <summary>Quản lý chất lượng xét nghiệm (QM, QMS, QA, QC)</summary>
+                <div class="mt-2 text-sm text-sumiMuted space-y-1.5">
+                  <p>• <strong>Nội kiểm (IQC)</strong>: Chạy mẫu chứng hằng ngày tại phòng XN để kiểm soát độ chụm (áp dụng quy tắc Westgard).</p>
+                  <p>• <strong>Ngoại kiểm (EQA / PT)</strong>: So sánh kết quả với các phòng xét nghiệm khác thông qua tổ chức độc lập để kiểm soát độ đúng.</p>
+                </div>
+              </details>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: 'Các xét nghiệm hóa sinh có thể giúp ích trong tình huống nào?',
+            options: ['Chẩn đoán xác định', 'Theo dõi diễn tiến bệnh', 'Sàng lọc bệnh và nghiên cứu khoa học', 'Tất cả đều đúng'],
+            answer: 3,
+            explain: 'Xét nghiệm hóa sinh ứng dụng toàn diện trong sàng lọc, chẩn đoán xác định/loại trừ, tiên lượng, theo dõi diễn tiến & đáp ứng điều trị, và nghiên cứu khoa học.'
+          },
+          {
+            q: 'Trong quá trình đánh giá chức năng gan, việc sử dụng các thông số hóa sinh có thể được nhìn nhận là cách tiếp cận như thế nào?',
+            options: ['Hợp lý về góc nhìn chức năng sinh lý của gan', 'Phức tạp về kỹ thuật thực hiện', 'Không cần ngoại suy kết quả', 'Toàn diện về bằng chứng'],
+            answer: 0,
+            explain: 'Các xét nghiệm hóa sinh gan được thiết kế dựa trên từng nhóm chức năng sinh lý của gan (hủy hoại tế bào, ứ mật, tổng hợp, khử độc) nên rất hợp lý về mặt sinh lý.'
+          },
+          {
+            q: 'Tìm câu SAI: Trách nhiệm của lâm sàng đối với kết quả xét nghiệm tin cậy?',
+            options: ['Phối hợp với khoa xét nghiệm nhằm tối ưu hóa công việc', 'Chỉ cần đưa ra các chỉ định đúng đối với các yêu cầu xét nghiệm', 'Phối hợp với xét nghiệm xây dựng quy định lấy mẫu', 'Đặt hàng khoa xét nghiệm xây dựng nội dung đào tạo, tập huấn'],
+            answer: 1,
+            explain: 'Bác sĩ lâm sàng không chỉ ra chỉ định đúng mà còn phải phối hợp chuẩn bị bệnh nhân, lấy mẫu, vận chuyển và trao đổi thông tin lâm sàng với khoa xét nghiệm.'
+          },
+          {
+            q: 'Chỉ dấu sinh học lý tưởng không tồn tại vì nguyên nhân nào?',
+            options: ['Không thể chuẩn hoá hoàn toàn về mặt kỹ thuật xét nghiệm', 'Chi phí xét nghiệm rất cao', 'Độ nhạy và độ đặc hiệu lâm sàng không song hành', 'Không thoả mãn được các yêu cầu về mặt kỹ thuật, chi phí và giá trị lâm sàng'],
+            answer: 3,
+            explain: 'Không có biomarker nào đạt mức hoàn hảo đồng thời về cả 3 phương diện: kỹ thuật, chi phí và giá trị lâm sàng.'
+          },
+          {
+            q: 'Một người khoẻ mạnh được chỉ định làm xét nghiệm định lượng 20 thông số hoá sinh trong máu. Giả sử các khoảng tham chiếu của 20 thông số này đều phủ được 95% kết quả của quần thể bình thường. Hỏi khả năng người này có kết quả bình thường cả 20 thông số hoá sinh là bao nhiêu?',
+            options: ['10%', '36%', '50%', '90%'],
+            answer: 1,
+            explain: 'Xác suất bình thường cả 20 xét nghiệm độc lập là 0,95^20 ≈ 0,358 ≈ 36%. Do đó càng chỉ định tràn lan càng dễ gặp kết quả bất thường giả.'
+          }
+        ]
+      },
+
+      /* ==================== CHƯƠNG 2 ==================== */
+      {
+        id: 2,
+        part: 'main',
+        code: 'Chương 2',
+        title: 'Rối loạn chuyển hóa Lipoprotein và xét nghiệm Lipoprotein, Lipid máu',
+        author: 'TS.BS. Nguyễn Minh Hà',
+        readTime: '18 phút',
+        tags: ['#Lipoprotein', '#LDL-c', '#Friedewald', '#PCSK9', '#CETP', '#Fredrickson'],
+        objectives: [
+          'Mô tả cấu trúc, phân loại 6 nhóm Lipoprotein và chức năng các Apolipoprotein chính.',
+          'Trình bày con đường chuyển hóa lipid ngoại sinh, nội sinh, vận chuyển ngược cholesterol và vai trò của CETP, PCSK9, Lp(a).',
+          'Biện luận bộ xét nghiệm lipid máu (ATP III), công thức Friedewald, Non-HDL-c và mục tiêu LDL-c theo yếu tố nguy cơ.',
+          'Phân loại rối loạn lipid máu theo Fredrickson, nguyên phát và thứ phát.'
+        ],
+        summary: 'Lipoprotein vận chuyển lipid kỵ nước trong huyết tương. LDL nhỏ đậm đặc và Lp(a) thúc đẩy xơ vữa động mạch, trong khi HDL vận chuyển ngược cholesterol. Điều trị rối loạn lipid máu lấy LDL-c làm mục tiêu hàng đầu tùy theo phân tầng nguy cơ tim mạch.',
+        sections: [
+          {
+            id: 'c2-1',
+            heading: '1. Lipoprotein và sự vận chuyển lipid trong máu',
+            html: `
+              <p>Lipoprotein có cấu trúc hình cầu: <strong>vỏ phân cực</strong> (apoprotein, phospholipid, cholesterol tự do) và <strong>lõi kỵ nước</strong> (Triglycerid [TG], Cholesteryl este [CE]).</p>
+              <div class="study-table-wrap">
+                <table class="study-table">
+                  <thead>
+                    <tr><th>Lipoprotein</th><th>Tỷ trọng (g/mL)</th><th>Thành phần chính</th><th>Apo đặc trưng</th><th>Chức năng chính</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Chylomicron (CM)</strong></td><td>&lt; 0,96</td><td><mark class="hl-yellow">TG 85%</mark></td><td>ApoB-48, C-II, E</td><td>Vận chuyển lipid ngoại sinh từ ruột</td></tr>
+                    <tr><td><strong>VLDL</strong></td><td>0,96 – 1,006</td><td>TG 50%</td><td>ApoB-100, C-II, E</td><td>Vận chuyển TG nội sinh từ gan</td></tr>
+                    <tr><td><strong>IDL</strong></td><td>1,006 – 1,020</td><td>TG 30%, Chol 30%</td><td>ApoB-100, E</td><td>Trung gian chuyển VLDL → LDL</td></tr>
+                    <tr><td><strong>LDL</strong></td><td>1,020 – 1,063</td><td><mark class="hl-pink">Chol 45%</mark></td><td>ApoB-100</td><td>"Cholesterol xấu" – đưa chol ra mô ngoại biên</td></tr>
+                    <tr><td><strong>HDL</strong></td><td>1,063 – 1,210</td><td><mark class="hl-green">Protein 55%</mark></td><td>ApoA-I, A-II</td><td>"Cholesterol tốt" – vận chuyển ngược về gan</td></tr>
+                    <tr><td><strong>Lp(a)</strong></td><td>1,045 – 1,080</td><td>Giống LDL + apo(a)</td><td>ApoB-100, apo(a)</td><td>Xơ vữa &amp; cạnh tranh plasminogen gây huyết khối</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul>
+                <li><strong>Chức năng Apolipoprotein chính</strong>: <mark class="hl-green">ApoA-I</mark> hoạt hóa LCAT &amp; gắn ABCA1; <mark class="hl-blue">ApoB-100</mark> là phối tử của LDL-R tại gan; <mark class="hl-blue">ApoB-48</mark> tổng hợp ở ruột trong CM; <mark class="hl-yellow">ApoC-II</mark> hoạt hóa enzym LPL; <mark class="hl-pink">ApoC-III</mark> ức chế LPL; <strong>ApoE</strong> gắn CM/VLDL dư với thụ thể gan.</li>
+                <li><strong>Vai trò CETP</strong>: Trao đổi TG từ VLDL sang LDL/HDL và nhận lại CE. Khi tăng TG máu, CETP hoạt động mạnh tạo ra <mark class="hl-pink">LDL nhỏ đậm đặc (sdLDL)</mark> dễ oxy hóa, dễ xơ vữa và HDL nhỏ dễ bị thoái giáng.</li>
+                <li><strong>Vai trò PCSK9</strong>: Gắn vào thụ thể LDL-R và đưa vào lysosome phân hủy → làm tăng LDL-c máu. Thuốc ức chế PCSK9 (<em>Alirocumab, Evolocumab</em>) giúp tái sử dụng LDL-R, hạ LDL-c rất mạnh.</li>
+              </ul>
+            `
+          },
+          {
+            id: 'c2-2',
+            heading: '2. Xét nghiệm Lipid máu cơ bản (ATP III & EAS/EFLM)',
+            html: `
+              <p>Bilan lipid cơ bản gồm 4 thông số: <strong>Cholesterol toàn phần (TC), HDL-c, LDL-c và Triglycerid (TG)</strong>.</p>
+              <div class="study-table-wrap">
+                <table class="study-table">
+                  <thead>
+                    <tr><th>Thông số (mg/dL)</th><th>Bình thường / Lý tưởng</th><th>Giới hạn cao</th><th>Cao</th><th>Rất cao / Lưu ý</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>TC</strong></td><td>&lt; 200</td><td>200 – 239</td><td>≥ 240</td><td>—</td></tr>
+                    <tr><td><strong>LDL-c</strong></td><td>&lt; 100 (lý tưởng), 100–129 (BT)</td><td>130 – 159</td><td>160 – 189</td><td>≥ 190 (rất cao)</td></tr>
+                    <tr><td><strong>HDL-c</strong></td><td>≥ 60 (bảo vệ)</td><td>40 – 59</td><td>—</td><td><mark class="hl-pink">&lt; 40 là thấp (nguy cơ)</mark></td></tr>
+                    <tr><td><strong>Triglycerid</strong></td><td>&lt; 150</td><td>150 – 199</td><td>200 – 499</td><td><mark class="hl-pink">≥ 500 (nguy cơ viêm tụy cấp)</mark></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout callout-clinical">
+                <div class="callout-title">🩺 Công thức Friedewald &amp; Non-HDL-c</div>
+                <p class="mb-1"><strong>Friedewald:</strong> <mark class="hl-blue">LDL-c = TC − HDL-c − TG/5</mark> (mg/dL) hoặc <mark class="hl-blue">TC − HDL-c − TG/2,2</mark> (mmol/L).</p>
+                <p class="mb-1"><strong>Chống chỉ định dùng Friedewald:</strong> Khi <mark class="hl-pink">TG ≥ 400 mg/dL (4,5 mmol/L)</mark>, mẫu nhiều Chylomicron, hoặc tăng LP típ III.</p>
+                <p class="mb-0"><strong>Non-HDL-c = TC − HDL-c</strong> (không cần nhịn đói). Mục tiêu EAS/EFLM: cực kỳ cao &lt; 70, rất cao &lt; 85, cao &lt; 100, trung bình &lt; 130 mg/dL.</p>
+              </div>
+              <p><strong>Mục tiêu LDL-c đích theo nguy cơ:</strong> Nhóm nguy cơ rất cao (bệnh mạch vành, NMCT cũ, đặt stent, ĐTĐ kèm YTNC) đích <mark class="hl-pink">&lt; 100 mg/dL, tối ưu &lt; 70 mg/dL</mark>; &gt; 2 YTNC đích &lt; 130 mg/dL; nguy cơ thấp &lt; 160 mg/dL.</p>
+            `
+          },
+          {
+            id: 'c2-3',
+            heading: '3. Rối loạn chuyển hóa Lipoprotein máu',
+            html: `
+              <ul>
+                <li><strong>Nguyên phát (di truyền)</strong>: Tăng cholesterol gia đình (FH – đột biến LDL-R) có biểu hiện <mark class="hl-yellow">ban vàng mí mắt (xanthelasma), u vàng (xanthomas), u vàng gân Achilles</mark>; Bệnh Tangier (đột biến ABCA1 gây giảm nặng HDL); Bệnh Bassen-Kornzweig (không có β-lipoprotein).</li>
+                <li><strong>Thứ phát</strong>: Đái tháo đường, hội chứng thận hư, suy giáp, nghiện rượu, thuốc (thiazid, corticoid, chẹn beta...).</li>
+              </ul>
+              <details class="notion-toggle">
+                <summary>Bảng phân loại Fredrickson (Típ I – V)</summary>
+                <div class="mt-2 text-sm space-y-1">
+                  <p>• <strong>Típ I</strong>: Tăng CM (TG rất cao, thiếu LPL/ApoC-II).</p>
+                  <p>• <strong>Típ IIa</strong>: Tăng LDL đơn thuần (TC cao, TG bình thường).</p>
+                  <p>• <strong>Típ IIb</strong>: Tăng LDL + VLDL (TC cao, TG cao).</p>
+                  <p>• <strong>Típ III</strong>: Tăng IDL (rối loạn ApoE, TC &amp; TG đều cao).</p>
+                  <p>• <strong>Típ IV</strong>: Tăng VLDL (TG cao, TC bình thường/tăng nhẹ).</p>
+                  <p>• <strong>Típ V</strong>: Tăng CM + VLDL (TG rất cao).</p>
+                </div>
+              </details>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: 'Xét nghiệm bộ mỡ (bilan lipid) gồm những xét nghiệm nào?',
+            options: ['Cholesterol toàn phần, HDL-cholesterol, LDL-cholesterol', 'Cholesterol toàn phần, LDL-cholesterol', 'Cholesterol toàn phần, HDL-cholesterol, LDL-cholesterol, Triglycerid', 'Cholesterol toàn phần, Triglycerid'],
+            answer: 2,
+            explain: 'Bilan lipid cơ bản gồm đủ 4 thông số: Cholesterol toàn phần, HDL-c, LDL-c và Triglycerid.'
+          },
+          {
+            q: 'Loại lipid nào được xem là yếu tố nguy cơ của bệnh mạch vành?',
+            options: ['LDL-c, HDL-c', 'LDL-c, HDL-c, Triglycerid', 'LDL-c nhỏ và đậm đặc', 'LDL-c nhỏ-đậm đặc, HDL-c, Triglycerid'],
+            answer: 3,
+            explain: 'Bộ ba sinh xơ vữa gồm LDL-c nhỏ-đậm đặc (sdLDL), HDL-c thấp và tăng Triglycerid.'
+          },
+          {
+            q: 'Thành phần nào cần được điều chỉnh theo yếu tố nguy cơ của người bệnh?',
+            options: ['Cholesterol toàn phần', 'HDL-c', 'LDL-c', 'Triglycerid'],
+            answer: 2,
+            explain: 'LDL-c là mục tiêu điều trị chính và ngưỡng đích được phân tầng chặt chẽ theo yếu tố nguy cơ tim mạch.'
+          },
+          {
+            q: 'Nam, 60 tuổi, hút thuốc lá, nhồi máu cơ tim cũ, đặt 2 stents mạch vành. Cholesterol TP 220 mg/dL, HDL-c 38 mg/dL, LDL-c 138 mg/dL, TG 220 mg/dL. Cần điều chỉnh thế nào?',
+            options: ['Hạ LDL-c xuống mức < 100 mg/dL', 'Hạ LDL-c xuống mức < 70 mg/dL', 'Hạ Triglycerid xuống mức < 200 mg/dL', 'Nâng HDL-c lên > 40 mg/dL'],
+            answer: 1,
+            explain: 'Bệnh nhân có tiền căn NMCT và đặt stent mạch vành thuộc nhóm nguy cơ rất cao → mục tiêu tối ưu hạ LDL-c < 70 mg/dL.'
+          },
+          {
+            q: 'Bệnh nhân nào sau đây cần thay đổi lối sống hơn là dùng thuốc hạ lipid máu?',
+            options: [
+              'Nam, 60 tuổi, đái tháo đường, hút thuốc lá, tiền căn NMCT: TC 201, HDL-c 47, LDL-c 138 mg/dL',
+              'Nam, 62 tuổi, đái tháo đường: TC 210, HDL-c 27, LDL-c 146 mg/dL',
+              'Nữ, 57 tuổi, không triệu chứng: TC 235, HDL-c 92, LDL-c 103 mg/dL',
+              'Nam, 39 tuổi, hội chứng thận hư: TC 285, HDL-c 48, LDL-c 195 mg/dL'
+            ],
+            answer: 2,
+            explain: 'Nữ 57 tuổi không triệu chứng, LDL-c 103 mg/dL rất tốt và HDL-c 92 mg/dL rất cao (yếu tố bảo vệ mạnh) nên chỉ cần duy trì/thay đổi lối sống.'
+          }
+        ]
+      },
+
+      /* ==================== CHƯƠNG 3 ==================== */
+      {
+        id: 3,
+        part: 'main',
+        code: 'Chương 3',
+        title: 'Rối loạn chuyển hóa Carbohydrat và các xét nghiệm liên quan',
+        author: 'TS.BS. Nguyễn Minh Hà',
+        readTime: '20 phút',
+        tags: ['#Glucose', '#DaiThaoDuong', '#HbA1c', '#OGTT', '#PeptidC', '#HaDuongHuyet'],
+        objectives: [
+          'Trình bày cơ chế điều hòa glucose máu (GLUT1-4, Insulin, Glucagon, Incretin và các hormon đối kháng).',
+          'Thuộc lòng 4 tiêu chuẩn chẩn đoán ĐTĐ (ADA 2021), phân biệt ĐTĐ típ 1, típ 2, GDM, MODY, LADA.',
+          'Giải thích 4 cơ chế sinh hóa gây biến chứng mạn và biện luận các XN: Glucose, OGTT, HbA1c, Peptid C, Fructosamin.',
+          'Nắm vững ngưỡng và chẩn đoán nguyên nhân hạ glucose máu.'
+        ],
+        summary: 'Glucose máu đói bình thường 3,9–6,1 mmol/L. Chẩn đoán ĐTĐ dựa trên Glucose đói ≥ 7,0 mmol/L, OGTT 2h ≥ 11,1 mmol/L, HbA1c ≥ 6,5% hoặc Glucose bất kỳ ≥ 11,1 mmol/L kèm triệu chứng. Peptid C giúp phân biệt insulin nội sinh và ngoại sinh.',
+        sections: [
+          {
+            id: 'c3-1',
+            heading: '1. Sự điều hòa nồng độ Glucose máu',
+            html: `
+              <p>Nồng độ glucose máu đói bình thường: <mark class="hl-green">3,9 – 6,1 mmol/L (70 – 110 mg/dL)</mark>.</p>
+              <ul>
+                <li><strong>Hệ thống vận chuyển GLUT</strong>: <strong>GLUT1 &amp; GLUT3</strong> (não, hồng cầu – ái lực cao, không phụ thuộc insulin); <strong>GLUT2</strong> (gan, ruột, thận, tế bào β tụy – ái lực thấp, cảm biến glucose); <mark class="hl-pink">GLUT4</mark> (cơ vân, cơ tim, mô mỡ – <strong>phụ thuộc insulin</strong>).</li>
+                <li><strong>Insulin</strong>: 51 acid amin (chuỗi α và β), được cắt từ Proinsulin cùng với <mark class="hl-blue">Peptid C</mark> (tỉ lệ mol 1:1), T<sub>1/2</sub> ~5 phút. Là hormon <em>duy nhất</em> làm hạ đường huyết.</li>
+                <li><strong>Hormon làm tăng đường huyết</strong>: Glucagon (29 aa), Adrenalin, Cortisol, GH, T3/T4. Ngoài ra có <strong>Incretin</strong> (GLP-1, GIP kích thích tiết insulin theo đường uống, bị bất hoạt nhanh bởi enzym DPP-4).</li>
+              </ul>
+            `
+          },
+          {
+            id: 'c3-2',
+            heading: '2. Rối loạn tăng Glucose máu và Đái tháo đường (ADA 2021)',
+            html: `
+              <div class="callout callout-clinical">
+                <div class="callout-title">🩺 4 Tiêu chuẩn chẩn đoán Đái tháo đường (ADA 2021)</div>
+                <ol class="mb-0">
+                  <li>Glucose huyết tương đói (nhịn ≥ 8h): <mark class="hl-pink">≥ 7,0 mmol/L (126 mg/dL)</mark>.</li>
+                  <li>Glucose huyết tương 2h sau OGTT 75g: <mark class="hl-pink">≥ 11,1 mmol/L (200 mg/dL)</mark>.</li>
+                  <li>HbA1c (chuẩn NGSP): <mark class="hl-pink">≥ 6,5% (48 mmol/mol)</mark>.</li>
+                  <li>Glucose huyết tương bất kỳ <mark class="hl-pink">≥ 11,1 mmol/L</mark> kèm triệu chứng kinh điển (4 nhiều) hoặc cơn tăng đường huyết cấp.</li>
+                </ol>
+              </div>
+              <p><strong>Tiền ĐTĐ:</strong> Rối loạn đường huyết đói IFG (5,6–6,9 mmol/L), Rối loạn dung nạp glucose IGT (2h OGTT: 7,8–11,0 mmol/L), HbA1c 5,7–6,4%. <strong>ĐTĐ thai kỳ (GDM)</strong>: OGTT đói &lt; 6,1 / 1h &lt; 10,0 / 2h &lt; 8,5 mmol/L (chỉ cần 1 giá trị bất thường).</p>
+              <ul>
+                <li><strong>ĐTĐ típ 1 vs Típ 2</strong>: Típ 1 do hủy hoại tế bào β tự miễn (kháng thể ICA, GADA, IA-2, IAA, ZnT8A), thiếu insulin tuyệt đối, dễ nhiễm toan ceton (DKA). Típ 2 do đề kháng insulin (ức chế IRS-1 bởi PKC/DAG &amp; cytokin viêm) kèm khiếm khuyết tiết. Ngoài ra có <strong>MODY</strong> (di truyền đơn gen) và <strong>LADA</strong> ("típ 1,5").</li>
+                <li><strong>4 cơ chế hóa sinh gây biến chứng mạn</strong>: (1) Con đường <strong>Polyol</strong> (tích tụ Sorbitol gây đục thủy tinh thể, tổn thương thần kinh); (2) Tạo <strong>AGEs</strong> (phản ứng Maillard làm dày màng đáy cầu thận); (3) Con đường <strong>Hexosamin</strong> (GFAT → UDP-GlcNAc); (4) Hoạt hóa <strong>DAG – PKC</strong>.</li>
+                <li><strong>Xét nghiệm theo dõi</strong>:
+                  <ul>
+                    <li><strong>HbA1c</strong>: Phản ánh đường huyết trung bình 2–3 tháng. Công thức <mark class="hl-blue">eAG (mg/dL) = 28,7 × A1c − 46,7</mark>. <em>Không dùng</em> khi có bệnh Hb, tán huyết, thiếu máu cấp/mạn, suy thận mạn, thai kỳ.</li>
+                    <li><strong>Fructosamin</strong>: Phản ánh 2–3 tuần (1,5–2,4 mmol/L), dùng thay thế khi không dùng được HbA1c.</li>
+                    <li><strong>Peptid C</strong> (0,8–3,1 ng/mL): Đánh giá dự trữ insulin nội sinh; phân biệt u tế bào β (↑↑ Insulin, ↑↑ Peptid C) với tiêm quá liều insulin ngoại sinh (↑↑ Insulin, ↓↓ Peptid C).</li>
+                    <li><strong>Microalbumin niệu / UACR</strong>: Tầm soát sớm biến chứng thận ĐTĐ.</li>
+                  </ul>
+                </li>
+              </ul>
+            `
+          },
+          {
+            id: 'c3-3',
+            heading: '3. Rối loạn hạ Glucose máu & Bệnh chuyển hóa bẩm sinh',
+            html: `
+              <p><strong>Ngưỡng hạ glucose máu</strong>: <mark class="hl-pink">≤ 55 mg/dL (3,0 mmol/L)</mark> ở người lớn; ≤ 50 mg/dL ở trẻ em (Tam chứng Whipple). Phân loại: hạ đường huyết khi đói (insulinoma, suy gan, suy thượng thận), hạ đường huyết phản ứng sau ăn (&lt; 4h), hoặc do thuốc/rượu. Thử nghiệm tiêu chuẩn vàng chẩn đoán Insulinoma là <strong>nhịn đói kéo dài 72 giờ</strong>.</p>
+              <details class="notion-toggle">
+                <summary>Phần đọc thêm: Rối loạn chuyển hóa Carbohydrat bẩm sinh</summary>
+                <div class="mt-2 text-sm space-y-1">
+                  <p>• <strong>Bệnh ứ glycogen gan</strong>: Von Gierke Ia (thiếu Glucose-6-phosphatase → hạ đường huyết đói nặng, tăng acid lactic, acid uric), Cori III, Anderson IV, Hers VI.</p>
+                  <p>• <strong>Bệnh ứ glycogen cơ</strong>: Pompe II (thiếu α-1,4-glucosidase lysosome), McArdle V (thiếu phosphorylase cơ), Tarui VII.</p>
+                  <p>• <strong>Khiếm khuyết Galactose</strong> (thiếu GALT gây đục thủy tinh thể, tổn thương gan) &amp; <strong>Fructose</strong> (thiếu Aldolase B).</p>
+                </div>
+              </details>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: 'Theo ADA 2021, HbA1c bao nhiêu được xem là có bệnh đái tháo đường?',
+            options: ['≤ 1,5%', '≥ 7,0 mmol/L', '≥ 6,5%', '> 11%'],
+            answer: 2,
+            explain: 'Theo tiêu chuẩn ADA 2021, ngưỡng chẩn đoán ĐTĐ của HbA1c là ≥ 6,5% (48 mmol/mol).'
+          },
+          {
+            q: 'Kết quả xét nghiệm máu: ↓↓ glucose, ↑↑ insulin, ↑↑ C-peptid là biểu hiện của bệnh nào?',
+            options: ['Đái tháo đường típ 2', 'Hạ glucose máu cấp', 'Tiêm quá liều insulin', 'Khối u tế bào beta gây tăng tiết insulin'],
+            answer: 3,
+            explain: 'C-peptid tăng cao chứng tỏ insulin được tiết ra nội sinh từ tế bào beta tụy (u tế bào beta / Insulinoma). Nếu tiêm quá liều insulin ngoại sinh thì C-peptid sẽ giảm rất thấp.'
+          },
+          {
+            q: 'Không thể theo dõi biến chứng thận của bệnh đái tháo đường bằng các xét nghiệm nào?',
+            options: ['Creatinin máu', 'Glucose nước tiểu', 'Protein nước tiểu', 'Microalbumin nước tiểu'],
+            answer: 1,
+            explain: 'Glucose niệu chỉ xuất hiện khi đường huyết vượt ngưỡng thận (~10 mmol/L), không dùng để đánh giá hay theo dõi biến chứng thận ĐTĐ.'
+          },
+          {
+            q: 'Có thể theo dõi bệnh đái tháo đường bằng %HbA1C trên bệnh nhân đái tháo đường nào?',
+            options: ['Có bệnh Hb', 'Thiếu máu cấp hoặc mạn tính', 'Suy thận mạn', 'Tăng cholesterol máu'],
+            answer: 3,
+            explain: 'Bệnh Hb, thiếu máu và suy thận mạn đều làm thay đổi đời sống hồng cầu hoặc cấu trúc Hb gây sai lệch HbA1c. Tăng cholesterol máu không ảnh hưởng đến HbA1c.'
+          },
+          {
+            q: 'Hiện tượng tăng nồng độ ceton máu ở bệnh nhân đái tháo đường là do nguyên nhân nào?',
+            options: ['Tăng tổng hợp thể ceton từ glucose', 'Tăng phân giải mỡ tạo thể ceton', 'Lượng glycogen tăng lên kích thích gan tạo thể ceton', 'Nồng độ insulin giảm kích thích các mô tổng hợp thể ceton'],
+            answer: 1,
+            explain: 'Thiếu insulin làm hoạt hóa lipase mô mỡ, tăng ly giải lipid giải phóng acid béo tự do về gan → tăng β-oxy hóa tạo nhiều Acetyl-CoA và chuyển thành thể ceton.'
+          }
+        ]
+      },
+
+      /* ==================== CHƯƠNG 4 ==================== */
+      {
+        id: 4,
+        part: 'main',
+        code: 'Chương 4',
+        title: 'Hội chứng chuyển hóa',
+        author: 'TS.BS. Nguyễn Minh Hà',
+        readTime: '12 phút',
+        tags: ['#HoiChungChuyenHoa', '#NCEP_ATPIII', '#IDF', '#Adipokine', '#DeKhangInsulin'],
+        objectives: [
+          'Trình bày tiêu chuẩn chẩn đoán Hội chứng chuyển hóa theo NCEP ATP III và IDF.',
+          'Giải thích cơ chế bệnh sinh trung tâm: béo phì tạng, rối loạn adipokine và đề kháng insulin.',
+          'Phân tích 6 hệ quả hóa sinh và các biến chứng tim mạch, NAFLD, PCOS, ĐTĐ típ 2.'
+        ],
+        summary: 'Hội chứng chuyển hóa là cụm yếu tố nguy cơ tim mạch – chuyển hóa có cốt lõi là béo bụng và đề kháng insulin. Chẩn đoán khi có ≥ 3/5 tiêu chuẩn (vòng eo tăng, tăng TG, giảm HDL-c, tăng huyết áp, tăng glucose đói).',
+        sections: [
+          {
+            id: 'c4-1',
+            heading: '1. Đại cương & Tiêu chuẩn chẩn đoán (NCEP ATP III / IDF)',
+            html: `
+              <p>Chẩn đoán Hội chứng chuyển hóa khi có <strong>≥ 3 trong 5 yếu tố</strong> sau (theo IDF, béo bụng là tiêu chuẩn bắt buộc + 2 yếu tố khác):</p>
+              <div class="study-table-wrap">
+                <table class="study-table">
+                  <thead>
+                    <tr><th>Yếu tố nguy cơ</th><th>Ngưỡng chẩn đoán (Châu Á / NCEP ATP III sửa đổi)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>1. Béo bụng (vòng eo)</strong></td><td>Nam <mark class="hl-pink">≥ 90 cm</mark>; Nữ <mark class="hl-pink">≥ 80 cm</mark> (Châu Á)</td></tr>
+                    <tr><td><strong>2. Tăng Triglycerid</strong></td><td><mark class="hl-yellow">≥ 150 mg/dL (1,7 mmol/L)</mark> hoặc đang điều trị</td></tr>
+                    <tr><td><strong>3. Giảm HDL-c</strong></td><td>Nam <mark class="hl-yellow">&lt; 40 mg/dL</mark>; Nữ <mark class="hl-yellow">&lt; 50 mg/dL</mark></td></tr>
+                    <tr><td><strong>4. Tăng huyết áp</strong></td><td><mark class="hl-blue">≥ 130 / 85 mmHg</mark> hoặc đang dùng thuốc hạ áp</td></tr>
+                    <tr><td><strong>5. Tăng Glucose đói</strong></td><td><mark class="hl-pink">≥ 100 mg/dL (5,6 mmol/L)</mark> hoặc đã chẩn đoán ĐTĐ</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            id: 'c4-2',
+            heading: '2. Cơ chế bệnh sinh & 6 hệ quả hóa sinh',
+            html: `
+              <p>Trục trung tâm là <strong>rối loạn chức năng mô mỡ tạng</strong> và <strong>đề kháng insulin</strong>. Mô mỡ tạng phì đại tiết ra các adipokine tiền viêm: <mark class="hl-pink">giảm Adiponectin</mark> (hormon bảo vệ tăng nhạy insulin), <mark class="hl-yellow">tăng Leptin, TNF-α, IL-6, PAI-1</mark> và giải phóng nhiều acid béo tự do (FFA) vào tĩnh mạch cửa.</p>
+              <ul>
+                <li><strong>6 hệ quả hóa sinh</strong>: (1) Béo bụng tạng; (2) Bộ ba lipid sinh xơ vữa (↑TG, ↓HDL-c, ↑sdLDL); (3) Tăng glucose máu / ĐTĐ típ 2; (4) Tăng huyết áp (hoạt hóa hệ RAAS, giao cảm &amp; giữ muối nước do tăng insulin máu); (5) Tình trạng viêm mạn mức độ thấp (tăng <mark class="hl-blue">hs-CRP</mark>); (6) Trạng thái tăng đông/huyết khối (tăng <mark class="hl-blue">PAI-1, fibrinogen</mark>).</li>
+                <li><strong>Biến chứng</strong>: Bệnh tim mạch do xơ vữa (ASCVD), Gan nhiễm mỡ không do rượu (NAFLD/NASH), Hội chứng buồng trứng đa nang (PCOS), ĐTĐ típ 2.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: 'Theo tiêu chuẩn NCEP ATP III sửa đổi, cần có ít nhất bao nhiêu trong 5 yếu tố để chẩn đoán Hội chứng chuyển hóa?',
+            options: ['2 yếu tố', '3 yếu tố', '4 yếu tố', 'Cả 5 yếu tố'],
+            answer: 1,
+            explain: 'Chẩn đoán Hội chứng chuyển hóa khi bệnh nhân thỏa mãn ít nhất 3/5 tiêu chuẩn.'
+          },
+          {
+            q: 'Adipokine nào sau đây bị GIẢM nồng độ trong Hội chứng chuyển hóa?',
+            options: ['TNF-α', 'IL-6', 'Adiponectin', 'PAI-1'],
+            answer: 2,
+            explain: 'Adiponectin có tác dụng tăng nhạy cảm insulin và kháng viêm, nồng độ bị giảm rõ rệt ở người béo phì tạng và Hội chứng chuyển hóa.'
+          },
+          {
+            q: 'Ngưỡng Triglycerid máu trong tiêu chuẩn chẩn đoán Hội chứng chuyển hóa là bao nhiêu?',
+            options: ['≥ 100 mg/dL', '≥ 150 mg/dL', '≥ 200 mg/dL', '≥ 240 mg/dL'],
+            answer: 1,
+            explain: 'Ngưỡng chẩn đoán tăng Triglycerid trong Hội chứng chuyển hóa là ≥ 150 mg/dL (1,7 mmol/L).'
+          },
+          {
+            q: 'Cơ chế nào gây trạng thái tăng huyết khối trong Hội chứng chuyển hóa?',
+            options: ['Giảm fibrinogen', 'Tăng PAI-1 và fibrinogen', 'Tăng adiponectin', 'Giảm hoạt động tiểu cầu'],
+            answer: 1,
+            explain: 'Mô mỡ tạng và tình trạng viêm làm tăng PAI-1 (ức chế tiêu sợi huyết) và tăng fibrinogen.'
+          },
+          {
+            q: 'Biến chứng gan thường gặp nhất liên quan mật thiết đến Hội chứng chuyển hóa là gì?',
+            options: ['Viêm gan tự miễn', 'Gan nhiễm mỡ không do rượu (NAFLD)', 'Xơ gan ứ mật nguyên phát', 'Bệnh Wilson'],
+            answer: 1,
+            explain: 'NAFLD được xem là biểu hiện tại gan của Hội chứng chuyển hóa do đề kháng insulin và tích tụ acid béo tự do.'
+          }
+        ]
+      },
+
+      /* ==================== CHƯƠNG 5 ==================== */
+      {
+        id: 5,
+        part: 'main',
+        code: 'Chương 5',
+        title: 'Chỉ dấu hóa sinh trong Hội chứng vành cấp',
+        author: 'TS.BS. Nguyễn Minh Hà',
+        readTime: '14 phút',
+        tags: ['#Troponin', '#hs-cTn', '#CK-MB', '#NSTEMI', '#ESC_0h1h'],
+        objectives: [
+          'Trình bày lịch sử phát triển các chỉ dấu hoại tử cơ tim từ AST, LDH, CK đến hs-cTn.',
+          'So sánh động học và ứng dụng lâm sàng giữa CK-MB và Troponin tim (cTnI, cTnT).',
+          'Nắm vững tiêu chuẩn bách phân vị thứ 99th, lưu đồ 0h/1h của ESC và các nguyên nhân tăng Troponin không phải NMCT.'
+        ],
+        summary: 'Troponin tim siêu nhạy (hs-cTnI, hs-cTnT) là tiêu chuẩn vàng chẩn đoán tổn thương và nhồi máu cơ tim cấp với ngưỡng bách phân vị thứ 99th. Lưu đồ 0h/1h giúp loại trừ hoặc chẩn đoán nhanh NSTEMI.',
+        sections: [
+          {
+            id: 'c5-1',
+            heading: '1. Lịch sử phát triển & CK-MB',
+            html: `
+              <p>Lịch sử phát triển chỉ dấu hoại tử cơ tim: <strong>AST → LDH → CK toàn phần → CK-MB → cTn → hs-cTn</strong>.</p>
+              <ul>
+                <li><strong>CK-MB</strong>: Chiếm ~20% CK ở cơ tim (rất ít ở cơ vân). Động học: bắt đầu tăng sau <mark class="hl-yellow">4–6 giờ</mark>, đạt đỉnh <mark class="hl-yellow">18–24 giờ</mark>, trở về bình thường sau <mark class="hl-green">48–72 giờ</mark>. Nhờ trở về bình thường nhanh, CK-MB từng hữu ích để phát hiện <strong>tái nhồi máu cơ tim</strong> sớm.</li>
+              </ul>
+            `
+          },
+          {
+            id: 'c5-2',
+            heading: '2. Troponin tim (cTn) & Troponin siêu nhạy (hs-cTn)',
+            html: `
+              <p>Phức hợp Troponin gồm 3 tiểu đơn vị: <strong>cTnT</strong> (gắn tropomyosin), <strong>cTnI</strong> (ức chế actin-myosin) và <strong>cTnC</strong> (gắn Ca<sup>2+</sup> – giống nhau ở cơ vân và cơ tim nên không dùng làm chỉ dấu tim).</p>
+              <div class="callout callout-clinical">
+                <div class="callout-title">🩺 Động học &amp; Tiêu chuẩn chẩn đoán NMCT cấp</div>
+                <p class="mb-1"><strong>Động học hs-cTn</strong>: Tăng rất sớm sau <mark class="hl-pink">1–3 giờ</mark>, đạt đỉnh 12–48 giờ, kéo dài <mark class="hl-blue">7–14 ngày</mark>.</p>
+                <p class="mb-0"><strong>Tiêu chuẩn chẩn đoán</strong>: Có ít nhất 1 giá trị cTn <mark class="hl-pink">&gt; bách phân vị thứ 99th (URL)</mark> kèm <strong>động học tăng và/hoặc giảm</strong> rõ rệt (delta change) + bằng chứng thiếu máu cục bộ cơ tim (triệu chứng, ECG, hình ảnh học).</p>
+              </div>
+              <ul>
+                <li><strong>Lưu đồ 0h/1h của ESC</strong>: Sử dụng hs-cTn tại thời điểm nhập viện (0h) và sau 1 giờ để nhanh chóng phân nhóm <em>Loại trừ (Rule-out)</em>, <em>Theo dõi (Observe)</em> hay <em>Nhận vào (Rule-in)</em> NSTEMI.</li>
+                <li><strong>Nguyên nhân tăng cTn KHÔNG phải NMCT</strong>: Suy tim cấp/mạn, suy thận mạn (giảm thải trừ), thuyên tắc phổi, viêm cơ tim, bóc tách động mạch chủ, nhiễm trùng huyết, nhịp nhanh kịch phát.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: 'Tiểu đơn vị nào của phức hợp Troponin KHÔNG được sử dụng làm chỉ dấu đặc hiệu cơ tim?',
+            options: ['cTnT', 'cTnI', 'cTnC', 'hs-cTnT'],
+            answer: 2,
+            explain: 'cTnC có cấu trúc giống nhau ở cả cơ tim và cơ vân nên không có tính đặc hiệu cho cơ tim.'
+          },
+          {
+            q: 'Ngưỡng cắt chẩn đoán tổn thương cơ tim của Troponin tim là gì?',
+            options: ['Lớn hơn 2 lần giới hạn trên', 'Lớn hơn bách phân vị thứ 99th của quần thể tham chiếu khỏe mạnh', 'Lớn hơn 3 lần giới hạn trên', 'Bất kỳ giá trị nào đo được'],
+            answer: 1,
+            explain: 'Theo định nghĩa toàn cầu về NMCT, ngưỡng cắt là bách phân vị thứ 99th (99th percentile URL) kèm động học tăng/giảm.'
+          },
+          {
+            q: 'Thời gian trở về bình thường của CK-MB sau nhồi máu cơ tim là khoảng bao lâu?',
+            options: ['6 – 12 giờ', '48 – 72 giờ', '7 – 14 ngày', '3 – 4 tuần'],
+            answer: 1,
+            explain: 'CK-MB tăng sau 4-6h, đỉnh 18-24h và về bình thường sau 48-72h (nhanh hơn nhiều so với Troponin kéo dài 7-14 ngày).'
+          },
+          {
+            q: 'Đặc điểm nào giúp phân biệt tăng Troponin do NMCT cấp với tăng Troponin mạn tính (như suy thận mạn)?',
+            options: ['Giá trị đo 1 lần duy nhất', 'Có động học tăng và/hoặc giảm rõ rệt qua các lần đo liên tiếp', 'Kèm tăng AST', 'Kèm tăng Creatinin'],
+            answer: 1,
+            explain: 'Tổn thương cơ tim cấp (như NMCT) luôn có sự thay đổi động học (tăng/giảm) rõ rệt, trong khi suy thận mạn thường tăng ổn định kéo dài.'
+          },
+          {
+            q: 'Với Troponin siêu nhạy (hs-cTn), lưu đồ khuyến cáo của ESC để đánh giá nhanh NSTEMI là gì?',
+            options: ['Lưu đồ 0h / 12h', 'Lưu đồ 0h / 1h (hoặc 0h / 2h)', 'Lưu đồ 24h / 48h', 'Chỉ đo 1 lần lúc xuất viện'],
+            answer: 1,
+            explain: 'ESC khuyến cáo lưu đồ 0h/1h (ưu tiên) hoặc 0h/2h với hs-cTn để rút ngắn thời gian chẩn đoán/loại trừ NSTEMI.'
+          }
+        ]
+      },
+
+      /* ==================== CHƯƠNG 6 ==================== */
+      {
+        id: 6,
+        part: 'main',
+        code: 'Chương 6',
+        title: 'Thăng bằng, rối loạn thăng bằng Nước – Điện giải và các xét nghiệm liên quan',
+        author: 'TS.BS. Nguyễn Minh Hà',
+        readTime: '15 phút',
+        tags: ['#Natri', '#Kali', '#Calci', '#ADH', '#Aldosterone', '#Posm'],
+        objectives: [
+          'Nắm vững sự phân bố nước và các ion chính (Na+, K+, Ca2+) trong cơ thể.',
+          'Trình bày cơ chế điều hòa nước – điện giải (Starling, ADH, Aldosterone, ANP/BNP).',
+          'Biện luận các rối loạn nước, Na+, K+, Ca2+ và áp dụng công thức Posm, Calci hiệu chỉnh.'
+        ],
+        summary: 'Nước chiếm ~60% trọng lượng cơ thể (2/3 nội bào, 1/3 ngoại bào). Na+ quyết định áp suất thẩm thấu ngoại bào; K+ là ion chính nội bào và rối loạn K+ đe dọa loạn nhịp tim cấp cứu.',
+        sections: [
+          {
+            id: 'c6-1',
+            heading: '1. Phân bố Nước – Điện giải & Cơ chế điều hòa',
+            html: `
+              <ul>
+                <li><strong>Nước</strong>: Chiếm ~60% trọng lượng cơ thể (2/3 nội bào, 1/3 ngoại bào gồm huyết tương &amp; dịch kẽ).</li>
+                <li><strong>Na<sup>+</sup></strong> (135–145 mmol/L): Ion chính ngoại bào, quyết định áp suất thẩm thấu huyết tương.</li>
+                <li><strong>K<sup>+</sup></strong> (3,5–5,0 mmol/L): Ion chính nội bào; giữ vai trò thiết yếu trong điện thế màng tế bào cơ tim.</li>
+                <li><strong>Ca<sup>2+</sup></strong>: Toàn phần 2,1–2,6 mmol/L; Ion hóa (dạng hoạt động sinh học) <mark class="hl-green">1,1–1,3 mmol/L</mark>.</li>
+                <li><strong>Điều hòa</strong>: Lực Starling (áp suất thủy tĩnh vs áp suất keo), <strong>ADH</strong> (tái hấp thu nước tự do ở ống góp), <strong>Aldosterone</strong> (tái hấp thu Na<sup>+</sup>, thải K<sup>+</sup> và H<sup>+</sup>), <strong>ANP/BNP</strong> (thải Na<sup>+</sup> và nước).</li>
+              </ul>
+            `
+          },
+          {
+            id: 'c6-2',
+            heading: '2. Rối loạn Nước – Điện giải & Công thức lâm sàng',
+            html: `
+              <div class="callout callout-info">
+                <div class="callout-title">📐 Các công thức bắt buộc nhớ</div>
+                <p class="mb-1"><strong>Áp suất thẩm thấu huyết tương (Posm):</strong> <mark class="hl-blue">Posm = 2 × Na<sup>+</sup> + Glucose + Ure</mark> (mmol/L) — Bình thường: 275–295 mOsm/kg.</p>
+                <p class="mb-1"><strong>Khoảng trống thẩm thấu (Osmolar gap):</strong> Posm đo được − Posm tính toán (&gt; 10 gợi ý ngộ độc methanol, ethanol, ethylene glycol).</p>
+                <p class="mb-0"><strong>Calci hiệu chỉnh theo Albumin:</strong> <mark class="hl-blue">Ca<sub>hc</sub> (mg/dL) = Ca đo + 0,8 × (4,0 − Albumin [g/dL])</mark>.</p>
+              </div>
+              <ul>
+                <li><strong>Rối loạn Na<sup>+</sup></strong>: Hạ Na<sup>+</sup> máu (&lt;135 mmol/L) gây phù não; Tăng Na<sup>+</sup> máu (&gt;145 mmol/L) gây teo tế bào não. Lưu ý điều chỉnh tốc độ Na<sup>+</sup> chậm để tránh hủy myelin cầu não.</li>
+                <li><strong>Rối loạn K<sup>+</sup></strong>: <mark class="hl-pink">Tăng K<sup>+</sup> máu (&gt;5,0 mmol/L)</mark> gây sóng T cao nhọn, giãn QRS, nguy cơ rung thất/ngưng tim (lưu ý loại trừ tăng K<sup>+</sup> giả do tan huyết!). Hạ K<sup>+</sup> máu gây yếu cơ, xuất hiện sóng U trên ECG.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: 'Công thức tính áp suất thẩm thấu huyết tương (Posm) khi các thông số tính bằng mmol/L là gì?',
+            options: ['Na + Glucose + Ure', '2 × Na + Glucose + Ure', '2 × (Na + K) + Creatinin', 'Na + Cl + HCO3'],
+            answer: 1,
+            explain: 'Công thức chuẩn là Posm = 2 × Na+ + Glucose + Ure (đơn vị mmol/L).'
+          },
+          {
+            q: 'Rối loạn điện giải nào đe dọa trực tiếp gây loạn nhịp tim và ngưng tim đột ngột?',
+            options: ['Hạ Natri nhẹ', 'Tăng Kali máu nặng', 'Tăng Magne nhẹ', 'Giảm Clo máu'],
+            answer: 1,
+            explain: 'Tăng K+ máu làm thay đổi điện thế nghỉ màng tế bào cơ tim, gây sóng T cao nhọn, block dẫn truyền và ngừng tim.'
+          },
+          {
+            q: 'Hormon nào có tác dụng tái hấp thu Na+ và tăng bài tiết K+ ở ống lượn xa và ống góp?',
+            options: ['ADH', 'Aldosterone', 'ANP', 'PTH'],
+            answer: 1,
+            explain: 'Aldosterone (vỏ thượng thận) giữ Na+ và thải K+, H+ tại ống thận.'
+          },
+          {
+            q: 'Khi nồng độ Albumin máu giảm nặng (ví dụ hội chứng thận hư), cần đánh giá tình trạng Calci bằng cách nào?',
+            options: ['Chỉ nhìn Calci toàn phần', 'Tính Calci hiệu chỉnh theo Albumin hoặc định lượng Calci ion hóa', 'Định lượng Phosphat thay thế', 'Định lượng Magne'],
+            answer: 1,
+            explain: 'Gần 40-45% Calci gắn với Albumin, nên khi Albumin giảm sẽ làm giảm giả Calci toàn phần; cần tính Calci hiệu chỉnh hoặc đo Calci ion hóa.'
+          },
+          {
+            q: 'Trong cơ thể người trưởng thành, nước chiếm khoảng bao nhiêu % trọng lượng cơ thể và phân bố ra sao?',
+            options: ['60% (2/3 nội bào, 1/3 ngoại bào)', '60% (1/3 nội bào, 2/3 ngoại bào)', '40% (1/2 nội bào, 1/2 ngoại bào)', '80% (3/4 nội bào, 1/4 ngoại bào)'],
+            answer: 0,
+            explain: 'Nước chiếm ~60% trọng lượng cơ thể, trong đó 2/3 nằm trong khoang nội bào và 1/3 nằm ở khoang ngoại bào.'
+          }
+        ]
+      },
+
+      /* ==================== CHƯƠNG 7 ==================== */
+      {
+        id: 7,
+        part: 'main',
+        code: 'Chương 7',
+        title: 'Thăng bằng, rối loạn thăng bằng Acid – Base và các xét nghiệm liên quan',
+        author: 'TS.BS. Nguyễn Minh Hà',
+        readTime: '16 phút',
+        tags: ['#KhiMauDongMach', '#ABG', '#AnionGap', '#ToanChuyenHoa', '#HeDem'],
+        objectives: [
+          'Trình bày pH máu bình thường, 4 hệ đệm sinh học và vai trò điều hòa của phổi – thận.',
+          'Phân biệt 4 rối loạn acid-base đơn thuần và nhận diện rối loạn hỗn hợp.',
+          'Thực hành đọc khí máu động mạch (ABG) theo từng bước và tính Khoảng trống Anion (AG).'
+        ],
+        summary: 'pH máu động mạch bình thường 7,35–7,45 (PaCO2 35–45 mmHg; HCO3- 22–26 mmol/L). Biện luận khí máu cần đi qua đánh giá pH, xác định rối loạn tiên phát (hô hấp hay chuyển hóa), kiểm tra mức độ bù trừ và tính Anion Gap.',
+        sections: [
+          {
+            id: 'c7-1',
+            heading: '1. pH dịch sinh học, Hệ đệm & Điều hòa Phổi – Thận',
+            html: `
+              <ul>
+                <li><strong>pH máu động mạch bình thường</strong>: <mark class="hl-green">7,35 – 7,45</mark>.</li>
+                <li><strong>4 hệ đệm chính</strong>: Hệ đệm <strong>Bicarbonat (HCO<sub>3</sub><sup>-</sup>/H<sub>2</sub>CO<sub>3</sub>)</strong> (quan trọng nhất ở ngoại bào, liên hệ phương trình Henderson-Hasselbalch), <strong>Hemoglobin</strong> (quan trọng nhất trong hồng cầu), <strong>Phosphat</strong> (nội bào &amp; nước tiểu), <strong>Protein</strong>.</li>
+                <li><strong>Điều hòa</strong>: <strong>Phổi</strong> điều hòa nhanh (vài phút) bằng thay đổi thông khí thải CO<sub>2</sub>. <strong>Thận</strong> điều hòa chậm nhưng triệt để (vài giờ–ngày) qua tái hấp thu HCO<sub>3</sub><sup>-</sup>, bài tiết H<sup>+</sup> và tạo NH<sub>4</sub><sup>+</sup>.</li>
+              </ul>
+            `
+          },
+          {
+            id: 'c7-2',
+            heading: '2. Biện luận Khí máu động mạch (ABG) & Khoảng trống Anion',
+            html: `
+              <p><strong>Chuẩn bị mẫu ABG</strong>: Bơm tiêm tráng heparin, đuổi sạch bọt khí, bảo quản lạnh và phân tích ngay trong vòng 15–30 phút.</p>
+              <div class="study-table-wrap">
+                <table class="study-table">
+                  <thead>
+                    <tr><th>Rối loạn đơn thuần</th><th>pH</th><th>Rối loạn tiên phát</th><th>Đáp ứng bù trừ</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Toan chuyển hóa</strong></td><td>&lt; 7,35</td><td>↓ HCO<sub>3</sub><sup>-</sup> (&lt; 22)</td><td>↓ PaCO<sub>2</sub> (tăng thông khí)</td></tr>
+                    <tr><td><strong>Kiềm chuyển hóa</strong></td><td>&gt; 7,45</td><td>↑ HCO<sub>3</sub><sup>-</sup> (&gt; 26)</td><td>↑ PaCO<sub>2</sub> (giảm thông khí)</td></tr>
+                    <tr><td><strong>Toan hô hấp</strong></td><td>&lt; 7,35</td><td>↑ PaCO<sub>2</sub> (&gt; 45)</td><td>↑ HCO<sub>3</sub><sup>-</sup> (thận giữ kiềm)</td></tr>
+                    <tr><td><strong>Kiềm hô hấp</strong></td><td>&gt; 7,45</td><td>↓ PaCO<sub>2</sub> (&lt; 35)</td><td>↓ HCO<sub>3</sub><sup>-</sup> (thận thải kiềm)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout callout-tip">
+                <div class="callout-title">💡 Khoảng trống Anion (Anion Gap - AG)</div>
+                <p class="mb-1"><mark class="hl-blue">AG = Na<sup>+</sup> − (Cl<sup>-</sup> + HCO<sub>3</sub><sup>-</sup>)</mark> — Bình thường: <strong>8 – 12 mmol/L</strong>.</p>
+                <p class="mb-0">• <strong>Toan chuyển hóa tăng AG (&gt;12)</strong>: Tích tụ acid không bay hơi (DKA nhiễm toan ceton, toan lactic, suy thận, ngộ độc methanol/salicylat).<br>• <strong>Toan chuyển hóa AG bình thường (tăng Clo)</strong>: Mất HCO<sub>3</sub><sup>-</sup> qua tiêu hóa (tiêu chảy) hoặc qua thận (toan hóa ống thận RTA).</p>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: 'Giá trị bình thường của pH, PaCO2 và HCO3- trong khí máu động mạch lần lượt là:',
+            options: ['7,35–7,45 | 35–45 mmHg | 22–26 mmol/L', '7,25–7,35 | 25–35 mmHg | 18–22 mmol/L', '7,45–7,55 | 45–55 mmHg | 26–30 mmol/L', '7,00–7,40 | 30–40 mmHg | 20–24 mmol/L'],
+            answer: 0,
+            explain: 'Bộ 3 thông số chuẩn của khí máu động mạch bình thường: pH 7,35–7,45; PaCO2 35–45 mmHg; HCO3- 22–26 mmol/L.'
+          },
+          {
+            q: 'Bệnh nhân có pH = 7,28; PaCO2 = 28 mmHg; HCO3- = 14 mmol/L. Rối loạn tiên phát là gì?',
+            options: ['Toan hô hấp', 'Kiềm hô hấp', 'Toan chuyển hóa có bù trừ hô hấp', 'Kiềm chuyển hóa'],
+            answer: 2,
+            explain: 'pH giảm (toan) đi cùng với HCO3- giảm mạnh → Toan chuyển hóa tiên phát; PaCO2 giảm là đáp ứng bù trừ của phổi.'
+          },
+          {
+            q: 'Nguyên nhân nào sau đây gây Toan chuyển hóa có Khoảng trống Anion (AG) BÌNH THƯỜNG?',
+            options: ['Nhiễm toan ceton do ĐTĐ (DKA)', 'Nhiễm toan lactic do sốc', 'Tiêu chảy mất dịch ruột nhiều', 'Ngộ độc Methanol'],
+            answer: 2,
+            explain: 'Tiêu chảy gây mất trực tiếp HCO3- qua phân và thận giữ Cl- bù trừ nên AG bình thường (toan chuyển hóa tăng Clo).'
+          },
+          {
+            q: 'Hệ đệm nào đóng vai trò quan trọng nhất trong huyết tương (dịch ngoại bào)?',
+            options: ['Hệ đệm Phosphat', 'Hệ đệm Bicarbonat (HCO3-/H2CO3)', 'Hệ đệm Hemoglobin', 'Hệ đệm Amoniac'],
+            answer: 1,
+            explain: 'Hệ đệm Bicarbonat chiếm ưu thế ở dịch ngoại bào và được điều hòa trực tiếp bởi cả phổi (CO2) và thận (HCO3-).'
+          },
+          {
+            q: 'Mẫu khí máu động mạch có nhiều bọt khí để lâu ở nhiệt độ phòng sẽ sai lệch như thế nào?',
+            options: ['Không ảnh hưởng', 'Thay đổi PaO2, PaCO2 và pH làm sai lệch kết quả', 'Chỉ làm tăng Na+', 'Chỉ làm giảm Glucose'],
+            answer: 1,
+            explain: 'Bọt khí làm trao đổi O2/CO2 với không khí phòng, còn để lâu làm tế bào tiêu thụ O2 và sinh CO2 gây giảm pH.'
+          }
+        ]
+      },
+
+      /* ==================== CHƯƠNG 8 ==================== */
+      {
+        id: 8,
+        part: 'main',
+        code: 'Chương 8',
+        title: 'Xét nghiệm khảo sát tình trạng viêm',
+        author: 'TS.BS. Nguyễn Hữu Ngọc Tuấn',
+        readTime: '13 phút',
+        tags: ['#CRP', '#hs-CRP', '#Procalcitonin', '#PCT', '#IL-6', '#CytokineStorm'],
+        objectives: [
+          'Phân biệt protein pha cấp dương tính và âm tính trong phản ứng giai đoạn cấp.',
+          'Trình bày cấu trúc, động học và ứng dụng lâm sàng của CRP và hs-CRP.',
+          'Hiểu rõ giá trị của Procalcitonin (PCT) trong chẩn đoán nhiễm khuẩn huyết và quản lý kháng sinh.',
+          'Nắm vững vai trò trung tâm của Interleukin-6 (IL-6) trong cơn bão cytokine.'
+        ],
+        summary: 'CRP nhạy với mọi tình trạng viêm (tăng sau 6h), hs-CRP phân tầng nguy cơ tim mạch. Procalcitonin (PCT) đặc hiệu cao cho nhiễm khuẩn hệ thống/sepsis giúp quyết định kháng sinh. IL-6 tăng sớm nhất và là đích điều trị trong cơn bão cytokine.',
+        sections: [
+          {
+            id: 'c8-1',
+            heading: '1. Phản ứng giai đoạn cấp & CRP / hs-CRP',
+            html: `
+              <ul>
+                <li><strong>Phản ứng giai đoạn cấp (APR)</strong>: Gan tăng tổng hợp <em>protein pha cấp dương tính</em> (CRP, SAA, fibrinogen, ferritin, haptoglobin) và giảm tổng hợp <em>protein pha cấp âm tính</em> (<mark class="hl-yellow">Albumin, Transferrin, Prealbumin</mark>).</li>
+                <li><strong>CRP (C-Reactive Protein)</strong>: Cấu trúc hình vòng <strong>pentamer (5 tiểu đơn vị)</strong>, tổng hợp tại gan dưới kích thích của IL-6. Động học: bắt đầu tăng sau <mark class="hl-blue">6 giờ</mark>, đạt đỉnh sau <mark class="hl-blue">48 giờ</mark>, T<sub>1/2</sub> ~19 giờ.</li>
+                <li><strong>hs-CRP (CRP siêu nhạy)</strong>: Dùng phân tầng nguy cơ tim mạch mạn tính: <mark class="hl-green">&lt; 1 mg/L</mark> (nguy cơ thấp), <mark class="hl-yellow">1 – 3 mg/L</mark> (trung bình), <mark class="hl-pink">&gt; 3 mg/L</mark> (cao).</li>
+              </ul>
+            `
+          },
+          {
+            id: 'c8-2',
+            heading: '2. Procalcitonin (PCT) & Interleukin-6 (IL-6)',
+            html: `
+              <ul>
+                <li><strong>Procalcitonin (PCT)</strong>: Tiền chất của calcitonin (116 acid amin). Trong nhiễm khuẩn nặng/nhiễm trùng huyết, hầu hết các mô ngoại biên tăng tiết PCT rất nhanh sau <mark class="hl-pink">2–4 giờ</mark> (trong khi nhiễm virus bị IFN-γ ức chế nên PCT không tăng hoặc tăng rất ít). Ứng dụng lớn nhất: chẩn đoán nhiễm trùng huyết và <strong>hướng dẫn khởi trị/ngưng kháng sinh</strong>.</li>
+                <li><strong>Nguyên nhân tăng PCT không do nhiễm trùng</strong>: Phẫu thuật lớn, chấn thương nặng, bỏng nặng, sốc tim, suy thận nặng.</li>
+                <li><strong>Interleukin-6 (IL-6)</strong>: Cytokine tiền viêm tăng <strong>sớm nhất</strong> (trước cả PCT và CRP), kích thích gan sản xuất CRP. Truyền tin qua 2 con đường (cổ điển và trans-signaling). Giữ vai trò trung tâm trong <mark class="hl-pink">"cơn bão cytokine"</mark> (COVID-19 nặng, sepsis) và là mục tiêu của thuốc kháng thụ thể IL-6R (<em>Tocilizumab</em>).</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: 'Protein nào sau đây là protein pha cấp ÂM TÍNH (giảm nồng độ khi có phản ứng viêm cấp)?',
+            options: ['CRP', 'Fibrinogen', 'Albumin', 'Ferritin'],
+            answer: 2,
+            explain: 'Trong phản ứng pha cấp, gan ưu tiên tổng hợp protein viêm nên giảm tổng hợp Albumin và Transferrin.'
+          },
+          {
+            q: 'Ngưỡng hs-CRP nào cho thấy nguy cơ tim mạch CAO theo phân tầng lâm sàng?',
+            options: ['< 1 mg/L', '1 – 3 mg/L', '> 3 mg/L', '> 0,1 mg/L'],
+            answer: 2,
+            explain: 'Phân tầng nguy cơ tim mạch bằng hs-CRP: <1 mg/L (thấp), 1–3 mg/L (trung bình), >3 mg/L (cao).'
+          },
+          {
+            q: 'Chỉ dấu nào có giá trị đặc hiệu cao nhất để phân biệt nhiễm khuẩn hệ thống với nhiễm virus và hướng dẫn sử dụng kháng sinh?',
+            options: ['Tốc độ máu lắng (VS)', 'Procalcitonin (PCT)', 'Albumin', 'Transferrin'],
+            answer: 1,
+            explain: 'PCT tăng đặc hiệu trong nhiễm khuẩn hệ thống và bị ức chế bởi IFN-γ trong nhiễm virus.'
+          },
+          {
+            q: 'Trong 3 chỉ dấu IL-6, PCT và CRP, chỉ dấu nào tăng SỚM NHẤT khi khởi phát phản ứng viêm cấp?',
+            options: ['CRP', 'PCT', 'IL-6', 'Cả 3 tăng cùng lúc sau 48 giờ'],
+            answer: 2,
+            explain: 'IL-6 tăng sớm nhất (trong vòng 1–2h) và chính IL-6 kích thích gan tổng hợp CRP.'
+          },
+          {
+            q: 'Thuốc kháng thể đơn dòng Tocilizumab tác động vào đích nào trong điều trị cơn bão cytokine?',
+            options: ['Thụ thể IL-6 (IL-6R)', 'CRP', 'Procalcitonin', 'Fibrinogen'],
+            answer: 0,
+            explain: 'Tocilizumab là kháng thể đơn dòng gắn và ức chế thụ thể IL-6 (IL-6R).'
+          }
+        ]
+      },
+
+      /* ==================== CHƯƠNG 9 ==================== */
+      {
+        id: 9,
+        part: 'main',
+        code: 'Chương 9',
+        title: 'Xét nghiệm chỉ dấu khối u (Tumor Markers)',
+        author: 'TS.BS. Nguyễn Hữu Ngọc Tuấn',
+        readTime: '14 phút',
+        tags: ['#AFP', '#CEA', '#CA125', '#CA19-9', '#PSA', '#UngThu'],
+        objectives: [
+          'Hiểu rõ vai trò đúng đắn của chỉ dấu khối u (theo dõi, tiên lượng, phát hiện tái phát; hạn chế sàng lọc đại trà).',
+          'Nắm vững đặc điểm, ứng dụng và các yếu tố gây nhiễu của 5 chỉ dấu kinh điển: AFP, CEA, CA 125, CA 19-9 và PSA.'
+        ],
+        summary: 'Chỉ dấu khối u ít khi dùng đơn độc để sàng lọc đại trà mà chủ yếu dùng theo dõi đáp ứng điều trị, phát hiện tái phát và tiên lượng. Cần thuộc lòng các tình huống tăng giả lành tính và âm tính giả đặc trưng.',
+        sections: [
+          {
+            id: 'c9-1',
+            heading: '1. Tổng quan & Vai trò chỉ dấu khối u',
+            html: `
+              <p>Chỉ dấu khối u là các chất do tế bào ung thư tiết ra hoặc do cơ thể tạo ra đáp ứng với khối u. <strong>Ứng dụng chính</strong>: Theo dõi đáp ứng điều trị, phát hiện sớm tái phát, hỗ trợ chẩn đoán (kết hợp hình ảnh/giải phẫu bệnh) và tiên lượng. <em>Không dùng đơn độc để tầm soát đại trà</em> vì độ nhạy và độ đặc hiệu chưa tuyệt đối.</p>
+            `
+          },
+          {
+            id: 'c9-2',
+            heading: '2. Năm chỉ dấu khối u kinh điển trong lâm sàng',
+            html: `
+              <div class="study-table-wrap">
+                <table class="study-table">
+                  <thead>
+                    <tr><th>Chỉ dấu</th><th>Ung thư liên quan chính</th><th>Lưu ý tăng giả / âm tính giả</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>AFP</strong></td><td>Ung thư biểu mô tế bào gan (HCC – kết hợp siêu âm gan), u tế bào mầm</td><td>Tăng sinh lý ở <mark class="hl-yellow">thai phụ</mark>, viêm gan mạn, xơ gan</td></tr>
+                    <tr><td><strong>CEA</strong></td><td>Theo dõi sau điều trị <mark class="hl-blue">ung thư đại trực tràng</mark></td><td>Tăng giả ở <mark class="hl-pink">người hút thuốc lá</mark>, viêm ruột, xơ gan</td></tr>
+                    <tr><td><strong>CA 125</strong></td><td>Ung thư biểu mô buồng trứng, vòi Fallop, phúc mạc</td><td>Tăng trong <mark class="hl-yellow">lạc nội mạc tử cung, có thai, kinh nguyệt, xơ gan</mark></td></tr>
+                    <tr><td><strong>CA 19-9</strong></td><td>Ung thư tụy, ung thư đường mật</td><td><mark class="hl-pink">Âm tính giả ở nhóm máu Lewis (a-b-)</mark>; tăng giả khi tắc mật lành tính</td></tr>
+                    <tr><td><strong>PSA</strong></td><td>Ung thư tuyến tiền liệt (kết hợp fPSA/tPSA, PSAD, PSADT)</td><td>Tăng trong phì đại lành tính (BPH), viêm tuyến tiền liệt, thăm trực tràng</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout callout-tip">
+                <div class="callout-title">💡 Điểm nhớ nhanh về PSA</div>
+                <p class="mb-0">Khi tPSA ở vùng xám (4–10 ng/mL), tỷ số <mark class="hl-pink">fPSA / tPSA thấp (&lt;15–20%)</mark> gợi ý nhiều đến ung thư tuyến tiền liệt; ngoài ra đánh giá mật độ PSA (PSAD) và thời gian nhân đôi PSA (PSADT).</p>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: 'Vai trò QUAN TRỌNG NHẤT của đa số các chỉ dấu khối u trong thực hành lâm sàng là gì?',
+            options: ['Thay thế hoàn toàn sinh thiết giải phẫu bệnh', 'Sàng lọc đại trà cho mọi người khỏe mạnh', 'Theo dõi đáp ứng điều trị và phát hiện sớm tái phát', 'Chẩn đoán xác định giai đoạn TNM'],
+            answer: 2,
+            explain: 'Chỉ dấu khối u có giá trị cao nhất trong theo dõi đáp ứng điều trị và phát hiện tái phát sau phẫu thuật/hóa trị.'
+          },
+          {
+            q: 'Chỉ dấu khối u nào có thể cho kết quả ÂM TÍNH GIẢ ở bệnh nhân có nhóm máu Lewis (a-b-)?',
+            options: ['AFP', 'CEA', 'CA 125', 'CA 19-9'],
+            answer: 3,
+            explain: 'CA 19-9 là kháng nguyên nhóm máu Lewis; người có kiểu hình Lewis (a-b-) không tổng hợp được CA 19-9 nên sẽ âm tính giả.'
+          },
+          {
+            q: 'Yếu tố nào sau đây thường gây tăng giả nồng độ CEA ở người không bị ung thư?',
+            options: ['Uống nhiều nước', 'Hút thuốc lá', 'Tập thể dục', 'Ăn chay'],
+            answer: 1,
+            explain: 'Hút thuốc lá là nguyên nhân rất phổ biến làm tăng nồng độ CEA máu.'
+          },
+          {
+            q: 'Chỉ dấu nào được kết hợp với siêu âm gan để tầm soát ung thư biểu mô tế bào gan (HCC) trên bệnh nhân xơ gan?',
+            options: ['CA 125', 'AFP', 'PSA', 'CA 19-9'],
+            answer: 1,
+            explain: 'AFP kết hợp siêu âm bụng mỗi 6 tháng là phác đồ chuẩn tầm soát HCC ở nhóm nguy cơ cao (xơ gan, viêm gan B/C mạn).'
+          },
+          {
+            q: 'Trong vùng xám tPSA (4–10 ng/mL), đặc điểm nào của tỷ số fPSA/tPSA gợi ý nhiều đến ung thư tuyến tiền liệt?',
+            options: ['Tỷ số fPSA/tPSA giảm thấp', 'Tỷ số fPSA/tPSA tăng rất cao', 'Tỷ số fPSA/tPSA bằng 1', 'Không có ý nghĩa'],
+            answer: 0,
+            explain: 'Trong ung thư tuyến tiền liệt, PSA gắn protein tăng nên tỷ số PSA tự do / PSA toàn phần (fPSA/tPSA) giảm thấp.'
+          }
+        ]
+      },
+
+      /* ==================== CHƯƠNG 10 ==================== */
+      {
+        id: 10,
+        part: 'main',
+        code: 'Chương 10',
+        title: 'Xét nghiệm khảo sát chức năng thận',
+        author: 'TS.BS. Nguyễn Minh Hà',
+        readTime: '17 phút',
+        tags: ['#Creatinin', '#eGFR', '#CystatinC', '#AKI', '#CKD', '#UACR'],
+        objectives: [
+          'Trình bày chức năng ngoại tiết và nội tiết của thận (RAAS, EPO, Calcitriol).',
+          'Biện luận các thông số máu (Ure, Creatinin, eGFR, Cystatin C) và nước tiểu (UACR, TPTNT, cặn lắng).',
+          'Phân biệt Suy thận cấp chức năng (trước thận) vs thực thể (tại thận) và phân độ Bệnh thận mạn (CKD).'
+        ],
+        summary: 'Creatinin máu và eGFR (CKD-EPI) là nền tảng đánh giá độ lọc cầu thận; Cystatin C không phụ thuộc khối cơ. Phân biệt AKI trước thận và tại thận dựa vào FENa (<1% vs >2%) và tỷ Ure/Creatinin.',
+        sections: [
+          {
+            id: 'c10-1',
+            heading: '1. Sinh lý thận & Các thông số máu – nước tiểu',
+            html: `
+              <ul>
+                <li><strong>Chức năng nội tiết của thận</strong>: Tiết <strong>Renin</strong> (hệ RAAS), <strong>Erythropoietin (EPO)</strong> kích thích tạo hồng cầu, hoạt hóa <strong>Vitamin D3 → Calcitriol</strong> (1,25-(OH)<sub>2</sub>-D3).</li>
+                <li><strong>Ure máu</strong> (2,5–7,5 mmol/L): Kém đặc hiệu vì tăng khi ăn nhiều đạm, xuất huyết tiêu hóa, sốt, dùng corticoid.</li>
+                <li><strong>Creatinin máu &amp; eGFR</strong>: Đặc hiệu hơn Ure nhưng phụ thuộc khối cơ. Ước tính độ lọc cầu thận (eGFR) bằng công thức <strong>Cockcroft-Gault, MDRD, CKD-EPI</strong>. <strong>Cystatin C</strong> ưu việt hơn vì <mark class="hl-green">không phụ thuộc khối cơ, tuổi, giới</mark>.</li>
+                <li><strong>Thông số nước tiểu</strong>: Protein niệu 24h; <mark class="hl-pink">Microalbumin niệu / UACR ≥ 30 mg/g</mark> (chẩn đoán tổn thương thận sớm); Tổng phân tích nước tiểu 10 thông số; Cặn lắng (trụ hồng cầu → viêm cầu thận; trụ bạch cầu → viêm đài bể thận; trụ hạt nâu bùn → hoại tử ống thận cấp).</li>
+              </ul>
+            `
+          },
+          {
+            id: 'c10-2',
+            heading: '2. Hội chứng thận hư, Suy thận cấp (AKI) & Bệnh thận mạn (CKD)',
+            html: `
+              <p><strong>Hội chứng thận hư</strong>: Protein niệu <mark class="hl-pink">&gt; 3,5 g/24h</mark>, Albumin máu <mark class="hl-pink">&lt; 30 g/L</mark>, phù, tăng lipid máu.</p>
+              <div class="study-table-wrap">
+                <table class="study-table">
+                  <thead>
+                    <tr><th>Thông số phân biệt AKI</th><th>STC chức năng (Trước thận)</th><th>STC thực thể (Tại thận / ATN)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>FENa (Phân suất thải Na<sup>+</sup>)</strong></td><td><mark class="hl-green">&lt; 1%</mark></td><td><mark class="hl-pink">&gt; 2%</mark></td></tr>
+                    <tr><td><strong>Na<sup>+</sup> niệu (mmol/L)</strong></td><td>&lt; 20</td><td>&gt; 40</td></tr>
+                    <tr><td><strong>Áp suất thẩm thấu nước tiểu</strong></td><td>&gt; 500 mOsm/kg (cô đặc)</td><td>&lt; 350 mOsm/kg (đẳng trương)</td></tr>
+                    <tr><td><strong>Tỷ Ure / Creatinin máu (mg/dL)</strong></td><td>&gt; 20</td><td>&lt; 10 – 15</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Phân độ Bệnh thận mạn (CKD – KDIGO)</strong>: Theo eGFR (mL/phút/1,73m<sup>2</sup>): <strong>G1</strong> (≥90), <strong>G2</strong> (60–89), <strong>G3a</strong> (45–59), <strong>G3b</strong> (30–44), <strong>G4</strong> (15–29), <strong>G5</strong> (&lt;15 – suy thận giai đoạn cuối). Theo UACR: <strong>A1</strong> (&lt;30), <strong>A2</strong> (30–300), <strong>A3</strong> (&gt;300 mg/g).</p>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: 'Chỉ dấu đánh giá độ lọc cầu thận nào có ưu điểm KHÔNG phụ thuộc vào khối cơ của người bệnh?',
+            options: ['Ure máu', 'Creatinin máu', 'Cystatin C', 'Acid uric'],
+            answer: 2,
+            explain: 'Cystatin C được sản xuất ổn định bởi mọi tế bào có nhân nên không bị ảnh hưởng bởi khối lượng cơ như Creatinin.'
+          },
+          {
+            q: 'Trong suy thận cấp chức năng (trước thận), giá trị phân suất thải Natri (FENa) thường là bao nhiêu?',
+            options: ['< 1%', '2 – 4%', '> 5%', '> 10%'],
+            answer: 0,
+            explain: 'Khi giảm tưới máu thận nhưng ống thận còn nguyên vẹn, thận tái hấp thu Na+ tối đa nên FENa < 1%.'
+          },
+          {
+            q: 'Ngưỡng chẩn đoán Hội chứng thận hư đối với Protein niệu 24 giờ là:',
+            options: ['> 0,5 g/24h', '> 1,5 g/24h', '> 3,5 g/24h', '> 10 g/24h'],
+            answer: 2,
+            explain: 'Tiêu chuẩn vàng Hội chứng thận hư là protein niệu ngưỡng thận hư > 3,5 g/24h kèm giảm albumin máu < 30 g/L.'
+          },
+          {
+            q: 'Theo KDIGO, Bệnh thận mạn (CKD) giai đoạn G5 tương ứng với mức eGFR nào?',
+            options: ['30 – 44 mL/phút/1,73m2', '15 – 29 mL/phút/1,73m2', '< 15 mL/phút/1,73m2', '< 60 mL/phút/1,73m2'],
+            answer: 2,
+            explain: 'Giai đoạn G5 (suy thận giai đoạn cuối) có eGFR < 15 mL/phút/1,73m2.'
+          },
+          {
+            q: 'Sự hiện diện của Trụ hồng cầu trong cặn lắng nước tiểu gợi ý bệnh lý nào?',
+            options: ['Viêm cầu thận', 'Nhiễm trùng tiểu dưới', 'Sỏi bàng quang', 'Đái tháo đường'],
+            answer: 0,
+            explain: 'Trụ hồng cầu hình thành trong lòng ống thận khi hồng cầu thoát qua màng lọc cầu thận bị tổn thương (viêm cầu thận).'
+          }
+        ]
+      },
+
+      /* ==================== CHƯƠNG 11 ==================== */
+      {
+        id: 11,
+        part: 'main',
+        code: 'Chương 11',
+        title: 'Xét nghiệm khảo sát chức năng Gan, Tụy ngoại tiết',
+        author: 'TS.BS. Nguyễn Hữu Ngọc Tuấn',
+        readTime: '17 phút',
+        tags: ['#AST_ALT', '#ALP_GGT', '#Bilirubin', '#FIB-4', '#Amylase', '#Lipase'],
+        objectives: [
+          'Phân nhóm các xét nghiệm gan mật: hủy hoại tế bào gan, ứ mật, chức năng tổng hợp và chuyển hóa Bilirubin.',
+          'Ứng dụng tỷ số De Ritis (AST/ALT), tỷ số R, chỉ số FIB-4, thang điểm Child-Pugh và MELD.',
+          'So sánh Amylase và Lipase trong chẩn đoán viêm tụy cấp.'
+        ],
+        summary: 'ALT đặc hiệu cho bào tương gan; ALP kết hợp GGT xác định ứ mật gan mật; PT/INR và Albumin đánh giá chức năng tổng hợp. Trong viêm tụy cấp, Lipase đặc hiệu hơn và tăng kéo dài hơn Amylase (> 3 lần ULN).',
+        sections: [
+          {
+            id: 'c11-1',
+            heading: '1. Các nhóm chỉ dấu Gan – Mật & Biện luận',
+            html: `
+              <ul>
+                <li><strong>Hủy hoại tế bào gan</strong>: <strong>ALT (GPT)</strong> đặc hiệu cho bào tương tế bào gan; <strong>AST (GOT)</strong> có ở cả bào tương, ty thể gan và cơ tim/cơ vân. <strong>Tỷ số De Ritis (AST/ALT)</strong>: <mark class="hl-pink">&gt; 2</mark> gợi ý viêm gan do rượu hoặc xơ gan.</li>
+                <li><strong>Hội chứng ứ mật</strong>: <strong>ALP</strong> tăng trong tắc mật và bệnh lý xương; <strong>GGT</strong> giúp xác định ALP tăng có nguồn gốc gan mật và rất nhạy với rượu.</li>
+                <li><strong>Chức năng tổng hợp</strong>: <mark class="hl-blue">PT/INR</mark> (phản ánh suy gan cấp nhanh do T<sub>1/2</sub> yếu tố đông máu ngắn) và <mark class="hl-blue">Albumin</mark> (T<sub>1/2</sub> ~20 ngày, phản ánh suy gan mạn).</li>
+                <li><strong>Bilirubin</strong>: Phân biệt vàng da <em>trước gan</em> (tăng gián tiếp – tán huyết), <em>tại gan</em> (tăng hỗn hợp), <em>sau gan</em> (tăng trực tiếp chủ yếu – tắc mật).</li>
+                <li><strong>Đánh giá xơ hóa &amp; Xơ gan</strong>: Chỉ số <strong>FIB-4</strong> (tuổi, AST, ALT, tiểu cầu) tầm soát xơ hóa gan trong NAFLD; phân độ mô học <strong>METAVIR (F0–F4)</strong>; tiên lượng xơ gan bằng thang điểm <strong>Child-Pugh</strong> (Bilirubin, Albumin, INR, báng bụng, bệnh não gan) và <strong>MELD</strong> (Bilirubin, INR, Creatinin).</li>
+              </ul>
+            `
+          },
+          {
+            id: 'c11-2',
+            heading: '2. Chỉ dấu Tụy ngoại tiết (Amylase & Lipase)',
+            html: `
+              <div class="callout callout-clinical">
+                <div class="callout-title">🩺 Chẩn đoán Viêm tụy cấp</div>
+                <p class="mb-0"><strong>Lipase tụy</strong> được ưu tiên hơn Amylase vì <mark class="hl-green">đặc hiệu hơn cho tụy và tăng kéo dài hơn (7–14 ngày)</mark>, trong khi Amylase tăng nhanh (2–12h) nhưng về bình thường sớm (3–5 ngày) và dễ tăng giả trong bệnh tuyến nước bọt. Ngưỡng chẩn đoán: <mark class="hl-pink">Lipase hoặc Amylase &gt; 3 lần giới hạn trên bình thường (ULN)</mark>.</p>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: 'Tỷ số De Ritis (AST/ALT) > 2 thường gợi ý nhiều nhất đến nguyên nhân nào?',
+            options: ['Viêm gan siêu vi cấp', 'Viêm gan do rượu hoặc xơ gan', 'Tắc mật do sỏi', 'Gan nhiễm mỡ nhẹ'],
+            answer: 1,
+            explain: 'Rượu gây tổn thương ty thể tế bào gan (nơi chứa nhiều AST) và thiếu vitamin B6 (ảnh hưởng ALT nhiều hơn) nên AST/ALT > 2.'
+          },
+          {
+            q: 'Xét nghiệm nào giúp xác định nồng độ ALP tăng cao có nguồn gốc từ gan mật thay vì từ xương?',
+            options: ['CK', 'GGT', 'Amylase', 'LDH'],
+            answer: 1,
+            explain: 'GGT không có ở xương; nếu ALP tăng kèm GGT tăng thì xác định nguồn gốc từ hệ gan mật.'
+          },
+          {
+            q: 'Thông số nào phản ánh NHẠY và SỚM nhất tình trạng suy giảm chức năng tổng hợp gan trong suy gan cấp?',
+            options: ['Albumin máu', 'PT / INR', 'Cholesterol', 'Bilirubin gián tiếp'],
+            answer: 1,
+            explain: 'Các yếu tố đông máu (đặc biệt yếu tố VII) có thời gian bán hủy rất ngắn (vài giờ), nên PT/INR kéo dài rất sớm trong suy gan cấp.'
+          },
+          {
+            q: 'Trong chẩn đoán viêm tụy cấp, vì sao Lipase được ưa chuộng hơn Amylase?',
+            options: ['Rẻ tiền hơn', 'Đặc hiệu cho tụy hơn và thời gian tăng kéo dài hơn', 'Tăng trước khi đau bụng', 'Không bao giờ tăng trong suy thận'],
+            answer: 1,
+            explain: 'Lipase có độ đặc hiệu tụy cao hơn và duy trì tăng kéo dài 7–14 ngày giúp không bỏ sót bệnh nhân đến muộn.'
+          },
+          {
+            q: 'Ba thông số hóa sinh cấu thành nên thang điểm MELD đánh giá tiên lượng xơ gan là gì?',
+            options: ['AST, ALT, GGT', 'Bilirubin, INR, Creatinin', 'Albumin, Ure, Natri', 'ALP, Bilirubin, Tiểu cầu'],
+            answer: 1,
+            explain: 'Thang điểm MELD chuẩn gồm 3 thông số khách quan: Bilirubin toàn phần, INR và Creatinin máu (MELD-Na thêm Natri).'
+          }
+        ]
+      },
+
+      /* ==================== CHƯƠNG 12 (ĐỌC THÊM) ==================== */
+      {
+        id: 12,
+        part: 'extra',
+        code: 'Chương 12 • Đọc thêm',
+        title: 'Xét nghiệm nhanh tại chỗ (POCT) – Các thách thức từ thực hành lâm sàng',
+        author: 'TS.BS. Nguyễn Minh Hà',
+        readTime: '10 phút',
+        tags: ['#POCT', '#TAT', '#CapCuu', '#KiemSoatChatLuong'],
+        objectives: [
+          'Hiểu định nghĩa, ưu điểm rút ngắn thời gian trả kết quả (TAT) và các công nghệ POCT.',
+          'Nắm bắt hiện trạng áp dụng POCT tại bệnh viện Việt Nam và 4 trăn trở lâm sàng cốt lõi.'
+        ],
+        summary: 'POCT (Point-of-Care Testing) thực hiện ngay tại giường bệnh giúp rút ngắn tối đa thời gian trả kết quả (TAT) trong cấp cứu/ICU, nhưng đặt ra thách thức lớn về kiểm soát chất lượng, sai số tiền phân tích và bài toán chi phí.',
+        sections: [
+          {
+            id: 'c12-1',
+            heading: '1. Tổng quan POCT & Hiện trạng tại Việt Nam',
+            html: `
+              <p><strong>POCT (Point-of-Care Testing)</strong> là xét nghiệm thực hiện ngay cạnh bệnh nhân (tại giường, phòng cấp cứu, ICU, phòng khám hoặc bệnh nhân tự đo) nhằm rút ngắn tối đa <mark class="hl-green">thời gian trả kết quả (TAT – Turnaround Time)</mark>, hỗ trợ ra quyết định lâm sàng tức thì.</p>
+              <ul>
+                <li><strong>Công nghệ</strong>: Que thử sắc ký miễn dịch, cảm biến sinh học (biosensor), vi lưu (microfluidics).</li>
+                <li><strong>Ứng dụng phổ biến tại VN</strong>: Máy đo đường huyết mao mạch, khí máu tại chỗ (ICU/cấp cứu), Troponin nhanh, INR, HbA1c, test nhanh kháng nguyên.</li>
+              </ul>
+            `
+          },
+          {
+            id: 'c12-2',
+            heading: '2. Bốn trăn trở từ thực hành lâm sàng',
+            html: `
+              <ol>
+                <li><strong>Có thực sự cải thiện kết quả điều trị (outcome) không?</strong> Trả kết quả nhanh chỉ có ý nghĩa khi bác sĩ hành động lâm sàng nhanh tương ứng.</li>
+                <li><strong>Chất lượng so với phòng XN trung tâm</strong>: Nguy cơ sai số cao do người thực hiện không phải kỹ thuật viên chuyên nghiệp (bác sĩ, điều dưỡng) và thiếu nội kiểm/ngoại kiểm chặt chẽ.</li>
+                <li><strong>Bài toán chi phí</strong>: Chi phí trực tiếp mỗi test POCT thường cao hơn phòng XN trung tâm, cần cân đối với chi phí gián tiếp (rút ngắn thời gian nằm viện/cấp cứu).</li>
+                <li><strong>Quản lý &amp; kết nối dữ liệu</strong>: Cần có Ban quản lý POCT bệnh viện, đào tạo cấp chứng chỉ người vận hành và kết nối dữ liệu vào hệ thống LIS/HIS.</li>
+              </ol>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: 'Mục tiêu chính của việc triển khai xét nghiệm nhanh tại chỗ (POCT) là gì?',
+            options: ['Thay thế hoàn toàn phòng xét nghiệm trung tâm', 'Rút ngắn thời gian trả kết quả (TAT) để ra quyết định lâm sàng nhanh', 'Giảm giá thành mỗi test xuống mức thấp nhất', 'Không cần thực hiện nội kiểm'],
+            answer: 1,
+            explain: 'Ưu điểm lớn nhất của POCT là rút ngắn tối đa TAT, đặc biệt quan trọng trong cấp cứu và hồi sức tích cực.'
+          },
+          {
+            q: 'Xét nghiệm POCT nào phổ biến nhất giúp bệnh nhân đái tháo đường tự theo dõi tại nhà?',
+            options: ['Định lượng AFP', 'Đo đường huyết mao mạch', 'Điện di protein', 'Định lượng Cystatin C'],
+            answer: 1,
+            explain: 'Máy đo đường huyết mao mạch cá nhân là ứng dụng POCT phổ biến nhất trên toàn thế giới.'
+          },
+          {
+            q: 'Thách thức lớn nhất về mặt chất lượng khi triển khai POCT tại các khoa lâm sàng là gì?',
+            options: ['Máy quá to', 'Người vận hành thường không phải KTV chuyên nghiệp và dễ thiếu kiểm soát chất lượng', 'Không thể đo được máu toàn phần', 'Thời gian trả kết quả quá lâu'],
+            answer: 1,
+            explain: 'Điều dưỡng/bác sĩ vận hành POCT dễ gặp sai số tiền phân tích và bỏ qua quy trình nội kiểm nếu không được đào tạo và giám sát.'
+          },
+          {
+            q: 'Xét nghiệm nhanh tại chỗ có cần thực hiện kiểm soát chất lượng (IQC/EQA) không?',
+            options: ['Không cần vì máy đã hiệu chuẩn sẵn', 'Bắt buộc phải có quy trình kiểm soát chất lượng chặt chẽ', 'Chỉ cần làm 1 lần mỗi năm', 'Chỉ áp dụng cho bệnh viện tư'],
+            answer: 1,
+            explain: 'Mọi thiết bị POCT đều phải nằm trong hệ thống quản lý chất lượng xét nghiệm để đảm bảo an toàn người bệnh.'
+          },
+          {
+            q: 'Thuật ngữ TAT trong quản lý xét nghiệm và POCT viết tắt của cụm từ nào?',
+            options: ['Total Assay Test', 'Turnaround Time (Thời gian trả kết quả)', 'Technical Accuracy Tool', 'Target Analysis Threshold'],
+            answer: 1,
+            explain: 'TAT (Turnaround Time) là tổng thời gian từ khi có chỉ định/lấy mẫu đến khi bác sĩ nhận được kết quả.'
+          }
+        ]
+      },
+
+      /* ==================== CHƯƠNG 13 (ĐỌC THÊM) ==================== */
+      {
+        id: 13,
+        part: 'extra',
+        code: 'Chương 13 • Đọc thêm',
+        title: 'Vai trò của xét nghiệm trong y học, Hệ thống quản lý chất lượng xét nghiệm',
+        author: 'TS.DS. Trần Hữu Tâm • TS.BS. Nguyễn Minh Hà',
+        readTime: '12 phút',
+        tags: ['#ISO15189', '#QMS', '#12ThanhToWHO', '#TruocTrongSauXN'],
+        objectives: [
+          'Hiểu vai trò xét nghiệm qua mô hình xương cá cận lâm sàng và 3 giai đoạn (trước – trong – sau XN).',
+          'Nắm vững tiêu chuẩn ISO 15189 và 12 thành tố của Hệ thống quản lý chất lượng (QMS) theo WHO/CLSI.'
+        ],
+        summary: 'Khoảng 60–70% quyết định lâm sàng dựa vào kết quả xét nghiệm, và 60–70% sai sót xảy ra ở giai đoạn trước xét nghiệm. Tiêu chuẩn ISO 15189 và 12 thành tố QMS của WHO/CLSI là khung chuẩn quốc tế đảm bảo chất lượng phòng xét nghiệm y khoa.',
+        sections: [
+          {
+            id: 'c13-1',
+            heading: '1. Vai trò xét nghiệm & 3 giai đoạn xét nghiệm',
+            html: `
+              <ul>
+                <li><strong>3 giai đoạn xét nghiệm</strong>: (1) <mark class="hl-pink">Trước xét nghiệm (chiếm 60–70% tổng số sai sót)</mark>; (2) Trong xét nghiệm (phân tích); (3) Sau xét nghiệm (duyệt, trả kết quả, biện luận lâm sàng).</li>
+                <li><strong>Mô hình xương cá</strong>: Kết nối chặt chẽ giữa lâm sàng – cận lâm sàng (hóa sinh, huyết học, vi sinh, chẩn đoán hình ảnh) để hướng tới chẩn đoán và điều trị tối ưu.</li>
+                <li><strong>Vị trí pháp lý</strong>: Hệ thống quản lý chất lượng là điều kiện bắt buộc trong cấp phép hoạt động và liên thông kết quả xét nghiệm giữa các cơ sở y tế.</li>
+              </ul>
+            `
+          },
+          {
+            id: 'c13-2',
+            heading: '2. Tiêu chuẩn ISO 15189 & 12 thành tố chất lượng (WHO/CLSI)',
+            html: `
+              <p><strong>ISO 15189</strong> là tiêu chuẩn quốc tế quy định các yêu cầu về chất lượng và năng lực dành riêng cho phòng xét nghiệm y tế.</p>
+              <div class="callout callout-info">
+                <div class="callout-title">🏛️ 12 Thành tố Hệ thống Quản lý Chất lượng (QMS – WHO/CLSI)</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm">
+                  <div>1. Tổ chức (Organization)</div>
+                  <div>7. Tài liệu &amp; hồ sơ (Documents &amp; Records)</div>
+                  <div>2. Nhân sự (Personnel)</div>
+                  <div>8. Quản lý sự cố / rủi ro (Occurrence Management)</div>
+                  <div>3. Thiết bị (Equipment)</div>
+                  <div>9. Đánh giá (Assessment)</div>
+                  <div>4. Mua sắm &amp; kiểm kê (Purchasing &amp; Inventory)</div>
+                  <div>10. Cải tiến quá trình (Process Improvement)</div>
+                  <div>5. Kiểm soát quá trình (Process Control)</div>
+                  <div>11. Dịch vụ khách hàng (Customer Service)</div>
+                  <div>6. Quản lý thông tin (Information Management)</div>
+                  <div>12. Cơ sở vật chất &amp; an toàn (Facilities &amp; Safety)</div>
+                </div>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: 'Tỷ lệ sai sót cao nhất (~60–70%) trong quy trình xét nghiệm thường xảy ra ở giai đoạn nào?',
+            options: ['Giai đoạn trước xét nghiệm', 'Giai đoạn trong xét nghiệm', 'Giai đoạn sau xét nghiệm', 'Giai đoạn lưu trữ hồ sơ'],
+            answer: 0,
+            explain: 'Giai đoạn trước xét nghiệm (chuẩn bị bệnh nhân, lấy mẫu, dán nhãn, vận chuyển) chiếm 60–70% tổng số sai sót.'
+          },
+          {
+            q: 'Tiêu chuẩn quốc tế dành riêng cho năng lực và chất lượng của phòng xét nghiệm y tế là gì?',
+            options: ['ISO 9001', 'ISO 15189', 'ISO 14001', 'ISO 22000'],
+            answer: 1,
+            explain: 'ISO 15189 là tiêu chuẩn quốc tế chuyên biệt cho phòng xét nghiệm y khoa.'
+          },
+          {
+            q: 'Theo mô hình của WHO và CLSI, Hệ thống quản lý chất lượng phòng xét nghiệm (QMS) gồm bao nhiêu thành tố?',
+            options: ['5 thành tố', '8 thành tố', '12 thành tố', '20 thành tố'],
+            answer: 2,
+            explain: 'Mô hình QMS kinh điển của WHO/CLSI bao gồm đúng 12 thành tố chất lượng (Quality System Essentials).'
+          },
+          {
+            q: 'Trong 3 giai đoạn của quy trình xét nghiệm, việc duyệt kết quả và biện luận lâm sàng thuộc giai đoạn nào?',
+            options: ['Trước xét nghiệm', 'Trong xét nghiệm', 'Sau xét nghiệm', 'Tiền lâm sàng'],
+            answer: 2,
+            explain: 'Duyệt kết quả, báo cáo giá trị nguy kịch, lưu trữ và biện luận lâm sàng thuộc giai đoạn sau xét nghiệm.'
+          },
+          {
+            q: 'Vai trò pháp lý quan trọng nhất của Hệ thống quản lý chất lượng xét nghiệm đối với bệnh viện là gì?',
+            options: ['Giảm số lượng nhân viên xét nghiệm', 'Là điều kiện đảm bảo an toàn người bệnh và liên thông kết quả xét nghiệm', 'Miễn thực hiện ngoại kiểm định kỳ', 'Loại bỏ hoàn toàn chi phí hóa chất'],
+            answer: 1,
+            explain: 'Hệ thống QMS đạt chuẩn (như ISO 15189) là cơ sở pháp lý để công nhận năng lực và liên thông kết quả giữa các cơ sở y tế.'
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       6. HỆ THỐNG THÔNG BÁO TOAST & QUẢN LÝ KINH NGHIỆM (EXP)
+       ========================================================================= */
+    function showToast(message, type = 'sakura') {
+      const container = document.getElementById('toast-container');
+      const styles = {
+        sakura: 'bg-washiCard border-torii text-sumi',
+        rank: 'bg-amber-50 border-amber-500 text-sumi',
+        success: 'bg-matchaLight border-matcha text-sumi'
+      };
+      const toast = document.createElement('div');
+      toast.className = `toast-enter pointer-events-auto border-l-4 rounded-xl px-4 py-3 shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2.5 ${styles[type] || styles.sakura}`;
+      toast.innerHTML = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.4s ease';
+        setTimeout(() => toast.remove(), 400);
+      }, 3600);
+    }
+
+    function addExp(amount, reasonText) {
+      const oldRank = getCurrentRank(state.exp);
+      state.exp = Math.min(MAX_EXP, state.exp + amount);
+      const newRank = getCurrentRank(state.exp);
+      saveState();
+      updateHeaderExpUI();
+
+      showToast(`<span>🌸</span> <span><strong>+${amount} EXP</strong> • ${reasonText}</span>`, 'sakura');
+
+      if (newRank.exp > oldRank.exp) {
+        JapaneseAudio.playComplete();
+        setTimeout(() => {
+          showToast(`<span>🏆</span> <span><strong>Thăng hạng học thuật!</strong><br>Bạn đã đạt cấp <em>${newRank.name} (${newRank.jp})</em></span>`, 'rank');
+        }, 450);
+      }
+    }
+
+    function updateHeaderExpUI() {
+      const pct = Math.min(100, Math.round((state.exp / MAX_EXP) * 100));
+      const rank = getCurrentRank(state.exp);
+      document.getElementById('header-rank-name').textContent = `${rank.name} (${rank.jp.split('•')[0].trim()})`;
+      document.getElementById('header-exp-text').textContent = `${state.exp} / ${MAX_EXP} EXP (${pct}%)`;
+      document.getElementById('header-exp-fill').style.width = `${pct}%`;
+
+      // Cập nhật thống kê Sidebar
+      document.getElementById('stat-chapters').textContent = `${state.completedChapters.length} / ${CHAPTERS.length}`;
+      const correctCount = Object.keys(state.correctQuizzes).length;
+      document.getElementById('stat-quizzes').textContent = `${correctCount} / ${CHAPTERS.length * 5}`;
+    }
+
+    function updateMusicUI() {
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+      if (JapaneseAudio.isPlaying) {
+        icon.textContent = '🎋';
+        label.textContent = 'Đang phát';
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Bật nhạc';
+      }
+    }
+
+    // Đồng hồ đếm thời gian đọc bài (mỗi 5 phút = 300 giây cộng +15 EXP)
+    let readingInterval = null;
+    function startReadingTimer() {
+      if (readingInterval) return;
+      const timerEl = document.getElementById('reading-timer');
+      readingInterval = setInterval(() => {
+        if (document.hidden) return; // Chỉ tính khi người học đang mở tab
+        state.readingSeconds++;
+        if (state.readingSeconds >= 300) {
+          state.readingSeconds = 0;
+          addExp(15, 'Đọc bài chăm chỉ đủ 5 phút!');
+        }
+        const mm = String(Math.floor(state.readingSeconds / 60)).padStart(2, '0');
+        const ss = String(state.readingSeconds % 60).padStart(2, '0');
+        timerEl.textContent = `⏱ ${mm}:${ss} / 05:00`;
+        if (state.readingSeconds % 15 === 0) saveState();
+      }, 1000);
+    }
+
+    /* =========================================================================
+       7. RENDER SIDEBAR & NỘI DUNG CHƯƠNG (NOTION / OBSIDIAN STYLE)
+       ========================================================================= */
+    function renderSidebar(filterText = '') {
+      const listEl = document.getElementById('chapter-list');
+      const q = filterText.trim().toLowerCase();
+
+      const buildGroup = (label, items) => {
+        if (items.length === 0) return '';
+        let html = `<div class="px-2 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-sumiMuted">${label}</div>`;
+        for (const ch of items) {
+          const isActive = ch.id === state.currentChapterId;
+          const isDone = state.completedChapters.includes(ch.id);
+          html += `
+            <div class="rounded-xl transition-all ${isActive ? 'bg-sakuraLight/75 border border-sakura/40' : 'hover:bg-washi'}">
+              <button onclick="selectChapter(${ch.id})" class="w-full text-left px-3 py-2.5 flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-semibold ${isActive ? 'text-torii' : 'text-sumiMuted'}">${ch.code}</div>
+                  <div class="text-xs font-semibold text-sumi leading-snug line-clamp-2">${ch.title}</div>
+                </div>
+                ${isDone ? '<span class="hanko-stamp" title="Đã hoàn thành bài đọc">済</span>' : ''}
+              </button>
+              ${isActive ? `
+                <div class="px-3 pb-2.5 pt-0.5 space-y-1 border-t border-sakura/20">
+                  ${ch.sections.map(s => `
+                    <a href="#${s.id}" onclick="closeMobileSidebar()" class="block text-[11px] text-sumiMuted hover:text-torii truncate py-0.5 pl-2 border-l-2 border-washiBorder hover:border-torii transition-colors">
+                      ${s.heading}
+                    </a>
+                  `).join('')}
+                  <a href="#quiz-section" onclick="closeMobileSidebar()" class="block text-[11px] font-semibold text-matcha hover:text-torii truncate py-0.5 pl-2 border-l-2 border-matcha/40">
+                    📝 Câu hỏi lượng giá (5 câu)
+                  </a>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+        return html;
+      };
+
+      const filtered = CHAPTERS.filter(ch => {
+        if (!q) return true;
+        return (
+          ch.title.toLowerCase().includes(q) ||
+          ch.code.toLowerCase().includes(q) ||
+          ch.tags.join(' ').toLowerCase().includes(q) ||
+          ch.summary.toLowerCase().includes(q)
+        );
+      });
+
+      const mainChs = filtered.filter(c => c.part === 'main');
+      const extraChs = filtered.filter(c => c.part === 'extra');
+
+      listEl.innerHTML = buildGroup('Phần Chính (Chương 1 – 11)', mainChs) + buildGroup('Phần Đọc Thêm (Chương 12 – 13)', extraChs);
+      if (!mainChs.length && !extraChs.length) {
+        listEl.innerHTML = `<div class="p-4 text-center text-xs text-sumiMuted">Không tìm thấy chương phù hợp với "${filterText}".</div>`;
+      }
+    }
+
+    function renderChapter(chapterId) {
+      const ch = CHAPTERS.find(c => c.id === chapterId) || CHAPTERS[0];
+      state.currentChapterId = ch.id;
+      saveState();
+
+      const isDone = state.completedChapters.includes(ch.id);
+      const savedNote = state.notes[ch.id] || '';
+      const container = document.getElementById('chapter-container');
+
+      const prevCh = CHAPTERS.find(c => c.id === ch.id - 1);
+      const nextCh = CHAPTERS.find(c => c.id === ch.id + 1);
+
+      container.innerHTML = `
+        <!-- Notion Metadata Header -->
+        <div class="bg-washiCard border border-washiBorder rounded-2xl p-5 sm:p-8 shadow-sm mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold ${ch.part === 'main' ? 'bg-sakuraLight text-torii' : 'bg-indigoLight text-indigoAi'}">
+              ${ch.code}
+            </span>
+            <div class="flex items-center gap-3 text-xs text-sumiMuted">
+              <span>✍️ ${ch.author}</span>
+              <span>•</span>
+              <span>📖 ~${ch.readTime}</span>
+            </div>
+          </div>
+
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-sumi leading-snug mb-3">
+            ${ch.title}
+          </h1>
+
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            ${ch.tags.map(t => `<span class="px-2.5 py-0.5 rounded-md bg-washi border border-washiBorder text-[11px] font-medium text-indigoAi">${t}</span>`).join('')}
+          </div>
+
+          <!-- Callout Mục tiêu học tập -->
+          <div class="callout callout-tip">
+            <div class="callout-title">🎯 Mục tiêu học tập</div>
+            <ul class="list-disc ml-5 mb-0 space-y-1 text-sm">
+              ${ch.objectives.map(o => `<li>${o}</li>`).join('')}
+            </ul>
+          </div>
+
+          <!-- Callout Tóm tắt nhanh -->
+          <div class="callout callout-info mb-0">
+            <div class="callout-title">📌 Tóm tắt cốt lõi</div>
+            <p class="mb-0 text-sm">${ch.summary}</p>
+          </div>
+        </div>
+
+        <!-- Nội dung lý thuyết chính -->
+        <div class="bg-washiCard border border-washiBorder rounded-2xl p-5 sm:p-8 shadow-sm mb-6 chapter-body">
+          ${ch.sections.map(sec => `
+            <section id="${sec.id}">
+              <h2>${sec.heading}</h2>
+              ${sec.html}
+            </section>
+          `).join('')}
+
+          <!-- Nút Hoàn thành bài đọc (+40 EXP) & Đóng dấu Hanko -->
+          <div class="mt-8 pt-6 border-t border-washiBorder flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-xs text-sumiMuted">
+              ${isDone
+                ? 'Bạn đã hoàn thành chương này và nhận con dấu Hanko đỏ (済).'
+                : 'Đọc xong phần lý thuyết? Đánh dấu hoàn thành để nhận thưởng kinh nghiệm!'}
+            </div>
+            <button id="complete-chapter-btn" onclick="completeChapter(${ch.id})"
+              class="px-5 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 transition-all cursor-pointer ${
+                isDone
+                  ? 'bg-matchaLight text-matcha border border-matcha/40 cursor-default'
+                  : 'bg-torii hover:bg-toriiDark text-white shadow-md hover:shadow-lg'
+              }">
+              ${isDone ? '<span class="hanko-stamp">済</span> Đã hoàn thành (+40 EXP)' : '💮 Hoàn thành bài đọc (+40 EXP)'}
+            </button>
+          </div>
+        </div>
+
+        <!-- Hộp Ghi chú cá nhân (My Obsidian Scratchpad) -->
+        <div class="bg-washiCard border border-washiBorder rounded-2xl p-5 sm:p-6 shadow-sm mb-6">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-serif font-bold text-base text-sumi flex items-center gap-2">
+              <span>📝</span> Ghi chú cá nhân (My Obsidian Scratchpad)
+            </h3>
+            <span id="note-status" class="text-[11px] text-matcha font-medium">Tự động lưu</span>
+          </div>
+          <textarea id="chapter-scratchpad" rows="3" placeholder="Ghi lại mẹo nhớ nhanh, câu hỏi lâm sàng hoặc công thức của riêng bạn cho ${ch.code}..."
+            class="w-full rounded-xl border border-washiBorder bg-washi/60 p-3 text-sm text-sumi focus:outline-none focus:border-torii transition-colors">${savedNote}</textarea>
+        </div>
+
+        <!-- Phần Câu hỏi tự lượng giá tương tác (5 câu) -->
+        <section id="quiz-section" class="bg-washiCard border border-washiBorder rounded-2xl p-5 sm:p-8 shadow-sm mb-8 scroll-mt-20">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-washiBorder">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-sumi flex items-center gap-2">
+                <span>🎯</span> Câu hỏi tự lượng giá — ${ch.code}
+              </h2>
+              <p class="text-xs text-sumiMuted mt-0.5">Mỗi câu trả lời đúng lần đầu được cộng ngay <strong class="text-torii">+10 EXP</strong>.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-matchaLight text-matcha text-xs font-bold">5 câu trắc nghiệm</span>
+          </div>
+
+          <div class="space-y-5" id="quiz-list">
+            ${ch.quiz.map((item, qIdx) => {
+              const qKey = `${ch.id}-${qIdx}`;
+              const alreadyCorrect = !!state.correctQuizzes[qKey];
+              const letters = ['A', 'B', 'C', 'D'];
+              return `
+                <div class="p-4 rounded-xl border border-washiBorder bg-washi/40" id="q-card-${qIdx}">
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <p class="font-semibold text-sm text-sumi leading-relaxed">
+                      <span class="text-torii font-bold">Câu ${qIdx + 1}:</span> ${item.q}
+                    </p>
+                    ${alreadyCorrect ? '<span class="shrink-0 text-[11px] font-bold text-matcha bg-matchaLight px-2 py-0.5 rounded-full">✓ Đã đúng</span>' : ''}
+                  </div>
+                  <div class="grid grid-cols-1 gap-2">
+                    ${item.options.map((opt, optIdx) => `
+                      <button onclick="checkAnswer(${ch.id}, ${qIdx}, ${optIdx})" id="q-opt-${qIdx}-${optIdx}"
+                        class="text-left px-3.5 py-2.5 rounded-lg border border-washiBorder bg-washiCard hover:border-torii/60 hover:bg-sakuraLight/40 text-xs sm:text-sm text-sumi transition-all flex items-start gap-2.5 cursor-pointer">
+                        <span class="font-bold text-indigoAi shrink-0">${letters[optIdx]}.</span>
+                        <span>${opt}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                  <div id="q-feedback-${qIdx}" class="hidden mt-3 p-3 rounded-lg text-xs sm:text-sm leading-relaxed"></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- Điều hướng Chương trước / Chương sau -->
+        <div class="flex items-center justify-between gap-3 pb-8">
+          ${prevCh ? `
+            <button onclick="selectChapter(${prevCh.id})" class="px-4 py-2.5 rounded-xl border border-washiBorder bg-washiCard hover:border-torii text-xs sm:text-sm font-medium text-sumi transition-colors cursor-pointer">
+              ← ${prevCh.code}
+            </button>
+          ` : '<div></div>'}
+          ${nextCh ? `
+            <button onclick="selectChapter(${nextCh.id})" class="px-4 py-2.5 rounded-xl bg-torii hover:bg-toriiDark text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors cursor-pointer">
+              Tiếp theo: ${nextCh.code} →
+            </button>
+          ` : '<div></div>'}
+        </div>
+      `;
+
+      // Gắn sự kiện lưu ghi chú cá nhân
+      const pad = document.getElementById('chapter-scratchpad');
+      const noteStatus = document.getElementById('note-status');
+      if (pad) {
+        pad.addEventListener('input', () => {
+          state.notes[ch.id] = pad.value;
+          saveState();
+          noteStatus.textContent = 'Đã lưu ✓';
+          setTimeout(() => { noteStatus.textContent = 'Tự động lưu'; }, 1200);
+        });
+      }
+
+      renderSidebar(document.getElementById('sidebar-search').value);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectChapter(id) {
+      JapaneseAudio.playClick();
+      renderChapter(id);
+      closeMobileSidebar();
+    }
+
+    function completeChapter(id) {
+      if (state.completedChapters.includes(id)) return;
+      JapaneseAudio.playComplete();
+      state.completedChapters.push(id);
+      saveState();
+      addExp(40, `Hoàn thành Chương ${id} & đóng dấu Hanko!`);
+      renderChapter(id);
+    }
+
+    function checkAnswer(chapterId, qIdx, selectedIdx) {
+      const ch = CHAPTERS.find(c => c.id === chapterId);
+      const item = ch.quiz[qIdx];
+      const isCorrect = selectedIdx === item.answer;
+      const feedbackEl = document.getElementById(`q-feedback-${qIdx}`);
+
+      // Reset màu các nút trong câu hỏi này
+      item.options.forEach((_, idx) => {
+        const btn = document.getElementById(`q-opt-${qIdx}-${idx}`);
+        btn.classList.remove('bg-matchaLight', 'border-matcha', 'bg-red-50', 'border-red-400', 'font-semibold');
+        if (idx === item.answer) {
+          btn.classList.add('bg-matchaLight', 'border-matcha', 'font-semibold');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add('bg-red-50', 'border-red-400');
+        }
+      });
+
+      feedbackEl.classList.remove('hidden', 'bg-matchaLight', 'text-matcha', 'bg-red-50', 'text-red-700');
+      if (isCorrect) {
+        JapaneseAudio.playCorrect();
+        feedbackEl.classList.add('bg-matchaLight', 'text-sumi');
+        feedbackEl.innerHTML = `<strong class="text-matcha">✓ Chính xác!</strong> ${item.explain}`;
+        const qKey = `${chapterId}-${qIdx}`;
+        if (!state.correctQuizzes[qKey]) {
+          state.correctQuizzes[qKey] = true;
+          saveState();
+          addExp(10, `Trả lời đúng Câu ${qIdx + 1} (${ch.code})`);
+        }
+      } else {
+        JapaneseAudio.playWrong();
+        feedbackEl.classList.add('bg-red-50', 'text-sumi');
+        feedbackEl.innerHTML = `<strong class="text-red-700">✕ Chưa chính xác.</strong> ${item.explain}`;
+      }
+    }
+
+    /* =========================================================================
+       8. MODAL CẤP BẬC & MOBILE SIDEBAR
+       ========================================================================= */
+    function openRankModal() {
+      JapaneseAudio.playClick();
+      const modal = document.getElementById('rank-modal');
+      const body = document.getElementById('rank-list-body');
+      const currentRank = getCurrentRank(state.exp);
+
+      body.innerHTML = RANKS.map(r => {
+        const unlocked = state.exp >= r.exp;
+        const isCurrent = r.exp === currentRank.exp;
+        return `
+          <div class="p-3 rounded-xl border flex items-center justify-between gap-3 ${
+            isCurrent
+              ? 'bg-sakuraLight/70 border-torii shadow-sm'
+              : unlocked
+                ? 'bg-matchaLight/40 border-matcha/30'
+                : 'bg-washi/60 border-washiBorder opacity-70'
+          }">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm ${isCurrent ? 'text-torii' : 'text-sumi'}">${r.name}</span>
+                <span class="text-[11px] font-serif text-sumiMuted">${r.jp}</span>
+                ${isCurrent ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-torii text-white font-semibold">Hiện tại</span>' : ''}
+              </div>
+              <p class="text-xs text-sumiMuted mt-0.5">${r.desc}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xs font-bold ${unlocked ? 'text-matcha' : 'text-sumiMuted'}">${r.exp} EXP</div>
+              <div class="text-[10px] text-sumiMuted">${r.pct}%</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRankModal() {
+      const modal = document.getElementById('rank-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openMobileSidebar() {
+      JapaneseAudio.playClick();
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       9. KHỞI TẠO ỨNG DỤNG (DOMCONTENTLOADED)
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      SakuraEffect.init();
+      updateHeaderExpUI();
+      updateMusicUI();
+      renderChapter(state.currentChapterId || 1);
+
+      // Hiệu ứng tương tác chuột spotlight trên nút Bước Qua Cổng Torii
+      const enterBtn = document.getElementById('enter-torii-btn');
+      enterBtn.addEventListener('mousemove', (e) => {
+        const rect = enterBtn.getBoundingClientRect();
+        enterBtn.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        enterBtn.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+      enterBtn.addEventListener('mouseenter', () => {
+        if (JapaneseAudio.ctx) JapaneseAudio.playHover();
+      });
+
+      // Nút xác nhận bước qua cổng Torii (Animation 3D zoom cổng + hoa bay ngược + sáo trúc)
+      let portalTriggered = false;
+      enterBtn.addEventListener('click', () => {
+        if (portalTriggered) return;
+        portalTriggered = true;
+
+        JapaneseAudio.playPortalEnter();
+        setTimeout(() => JapaneseAudio.start(), 850);
+
+        const welcome = document.getElementById('welcome-screen');
+        const portalGroup = document.getElementById('torii-portal-group');
+        const uiCopy = document.getElementById('welcome-ui-copy');
+        const bloom = document.getElementById('portal-bloom-flash');
+        const mainApp = document.getElementById('main-app');
+
+        // 1. Mờ tan chữ & nút, phóng to cổng Torii tiến bước vào trong
+        uiCopy.classList.add('ui-fade-out');
+        portalGroup.classList.add('portal-entering');
+        // 2. Kích hoạt mưa cánh hoa anh đào bay ngược 3D về phía người xem
+        SakuraEffect.triggerPortalWarp();
+
+        // 3. Màn sương ánh nắng ban mai tỏa sáng mượt
+        setTimeout(() => {
+          bloom.classList.add('active');
+        }, 1100);
+
+        // 4. Chuyển mượt vào giao diện đọc sách chính
+        setTimeout(() => {
+          welcome.classList.add('fade-out');
+          mainApp.classList.remove('opacity-0');
+          SakuraEffect.setReadingMode();
+        }, 1450);
+
+        setTimeout(() => {
+          bloom.classList.remove('active');
+          welcome.style.display = 'none';
+          startReadingTimer();
+          showToast('<span>⛩️</span> <span>Chào mừng bạn bước vào <strong>Học viện Hóa Sinh Lâm Sàng</strong>!</span>', 'sakura');
+        }, 1900);
+      });
+
+      // Điều khiển nhạc nền & SFX
+      document.getElementById('music-toggle-btn').addEventListener('click', () => {
+        JapaneseAudio.playClick();
+        JapaneseAudio.toggle();
+      });
+      document.getElementById('sfx-toggle-btn').addEventListener('click', () => {
+        JapaneseAudio.sfxEnabled = !JapaneseAudio.sfxEnabled;
+        document.getElementById('sfx-icon').textContent = JapaneseAudio.sfxEnabled ? '🔔' : '🔕';
+        document.getElementById('sfx-label').textContent = JapaneseAudio.sfxEnabled ? 'SFX: Bật' : 'SFX: Tắt';
+        if (JapaneseAudio.sfxEnabled) JapaneseAudio.playClick();
+      });
+      document.getElementById('music-mode-select').addEventListener('change', (e) => {
+        JapaneseAudio.playClick();
+        JapaneseAudio.mode = e.target.value;
+        JapaneseAudio.melodyStep = 0;
+      });
+      document.getElementById('music-volume').addEventListener('input', (e) => {
+        JapaneseAudio.setVolume(parseFloat(e.target.value));
+      });
+
+      // Bật/Tắt hoa anh đào
+      document.getElementById('sakura-toggle-btn').addEventListener('click', () => {
+        JapaneseAudio.playClick();
+        SakuraEffect.enabled = !SakuraEffect.enabled;
+        document.getElementById('sakura-label').textContent = SakuraEffect.enabled ? 'Hoa: Bật' : 'Hoa: Tắt';
+      });
+
+      // Tìm kiếm Sidebar
+      document.getElementById('sidebar-search').addEventListener('input', (e) => {
+        renderSidebar(e.target.value);
+      });
+
+      // Mobile Sidebar
+      document.getElementById('mobile-menu-btn').addEventListener('click', openMobileSidebar);
+      document.getElementById('sidebar-backdrop').addEventListener('click', closeMobileSidebar);
+
+      // Modal cấp bậc
+      document.getElementById('exp-bar-trigger').addEventListener('click', openRankModal);
+      document.getElementById('close-rank-modal').addEventListener('click', closeRankModal);
+      document.getElementById('rank-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'rank-modal') closeRankModal();
+      });
+
+      // Đặt lại tiến độ (không dùng confirm() theo quy định)
+      let resetConfirmStep = false;
+      const resetBtn = document.getElementById('reset-progress-btn');
+      resetBtn.addEventListener('click', () => {
+        if (!resetConfirmStep) {
+          resetConfirmStep = true;
+          resetBtn.textContent = 'Bấm lần nữa để xác nhận đặt lại';
+          setTimeout(() => {
+            resetConfirmStep = false;
+            resetBtn.textContent = 'Đặt lại tiến độ';
+          }, 3500);
+        } else {
+          state = { exp: 0, completedChapters: [], correctQuizzes: {}, notes: {}, currentChapterId: 1, readingSeconds: 0 };
+          saveState();
+          updateHeaderExpUI();
+          renderChapter(1);
+          closeRankModal();
+          resetConfirmStep = false;
+          resetBtn.textContent = 'Đặt lại tiến độ';
+          showToast('<span>🔄</span> <span>Đã đặt lại toàn bộ tiến độ học tập.</span>', 'sakura');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
